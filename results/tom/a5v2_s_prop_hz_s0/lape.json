@@ -1,0 +1,215 @@
+{
+ "n": 32,
+ "T": 32,
+ "solved": 184,
+ "blocks": {
+  "0": {
+   "median_entropy": 3.457,
+   "shuffled_median": 3.457,
+   "n_phase_specialized": 26,
+   "frac": 0.0508
+  },
+  "1": {
+   "median_entropy": 3.437,
+   "shuffled_median": 3.437,
+   "n_phase_specialized": 26,
+   "frac": 0.0508
+  }
+ },
+ "top_phase_neurons": [
+  {
+   "block": 1,
+   "neuron": 125,
+   "peak_loop": 0
+  },
+  {
+   "block": 1,
+   "neuron": 157,
+   "peak_loop": 0
+  },
+  {
+   "block": 1,
+   "neuron": 159,
+   "peak_loop": 0
+  },
+  {
+   "block": 1,
+   "neuron": 244,
+   "peak_loop": 4
+  },
+  {
+   "block": 1,
+   "neuron": 241,
+   "peak_loop": 2
+  },
+  {
+   "block": 1,
+   "neuron": 37,
+   "peak_loop": 8
+  },
+  {
+   "block": 1,
+   "neuron": 68,
+   "peak_loop": 4
+  },
+  {
+   "block": 1,
+   "neuron": 7,
+   "peak_loop": 29
+  },
+  {
+   "block": 1,
+   "neuron": 98,
+   "peak_loop": 0
+  },
+  {
+   "block": 1,
+   "neuron": 129,
+   "peak_loop": 2
+  },
+  {
+   "block": 1,
+   "neuron": 28,
+   "peak_loop": 31
+  },
+  {
+   "block": 1,
+   "neuron": 76,
+   "peak_loop": 2
+  }
+ ],
+ "clamps": [
+  {
+   "block": 1,
+   "neuron": 125,
+   "window": [
+    0,
+    3
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 157,
+   "window": [
+    0,
+    3
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 159,
+   "window": [
+    0,
+    3
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 244,
+   "window": [
+    2,
+    7
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 241,
+   "window": [
+    0,
+    5
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 37,
+   "window": [
+    6,
+    11
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 68,
+   "window": [
+    2,
+    7
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 7,
+   "window": [
+    27,
+    32
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 98,
+   "window": [
+    0,
+    3
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 129,
+   "window": [
+    0,
+    5
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 28,
+   "window": [
+    29,
+    32
+   ],
+   "total_damage": 0.0,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0
+  },
+  {
+   "block": 1,
+   "neuron": 76,
+   "window": [
+    0,
+    5
+   ],
+   "total_damage": 0.022,
+   "dmg_at_window_positions": 0.0,
+   "dmg_elsewhere": 0.0008
+  }
+ ]
+}

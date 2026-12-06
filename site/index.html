@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does Recurrence Become an Algorithm?</title>
+<meta name="description" content="Convergence Selection in Weight-Tied Looped Transformers — the budget law, linear computation frontiers, and head instruments for loop mechanisms.">
+<style>
+  :root { --ink:#1a1a1a; --muted:#666; --accent:#0b5fa5; --bg:#fdfdfc; --card:#f4f3f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 64px 0 28px; text-align: center; }
+  h1 { font-size: 2.0rem; line-height:1.25; margin: 0 0 8px; }
+  .subtitle { font-size: 1.15rem; color: var(--muted); font-style: italic; margin-bottom: 20px; }
+  .authors { font-size: 1.02rem; margin: 14px 0 4px; }
+  .authors b { font-weight: 600; }
+  .affil { color: var(--muted); font-size: .92rem; }
+  .links { margin: 22px 0 6px; }
+  .btn { display:inline-block; margin: 4px 6px; padding: 8px 18px; border-radius: 22px;
+         background: var(--ink); color:#fff; text-decoration:none; font-family: -apple-system, Helvetica, sans-serif; font-size:.9rem; }
+  .btn.alt { background:#fff; color:var(--ink); border:1.5px solid var(--ink); }
+  .tagline { margin: 26px auto 0; max-width: 700px; font-size: 1.06rem; padding: 14px 20px;
+             background: var(--card); border-radius: 10px; }
+  section { margin: 40px 0; }
+  h2 { font-size: 1.35rem; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+  .fig { margin: 22px 0; text-align:center; }
+  .fig img { max-width: 100%; border-radius: 6px; box-shadow: 0 1px 8px rgba(0,0,0,.09); }
+  .fig figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; text-align:left; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+  @media (max-width: 700px){ .grid2 { grid-template-columns: 1fr; } }
+  .finding { background: var(--card); border-radius: 10px; padding: 16px 18px; }
+  .finding h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .finding p { margin: 0; font-size: .95rem; }
+  .law { text-align:center; font-size: 1.25rem; margin: 18px 0; font-style: italic; }
+  pre { background:#2d2d2d; color:#eee; padding: 14px 16px; border-radius: 8px; overflow-x:auto; font-size:.82rem; }
+  footer { margin: 56px 0 32px; color: var(--muted); font-size: .88rem; text-align: center; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>When Does Recurrence Become an&nbsp;Algorithm?</h1>
+  <div class="subtitle">Convergence Selection in Weight-Tied Looped Transformers</div>
+  <div class="authors">
+    <b>Tong Zhang</b><sup>1</sup> &nbsp;·&nbsp; Junhao Hu<sup>2</sup> &nbsp;·&nbsp; Yun Peng<sup>1</sup> &nbsp;·&nbsp; Tao Xie<sup>2&#8224;</sup>
+  </div>
+  <div class="affil"><sup>1</sup>Fudan University &nbsp;&nbsp; <sup>2</sup>Peking University &nbsp;&nbsp; <sup>&#8224;</sup>corresponding</div>
+  <div class="links">
+    <a class="btn" href="paper.pdf">📄 Paper (PDF)</a>
+    <a class="btn alt" href="https://huggingface.co/StoneZhang/recurrent-convergence-selection">🤗 Hugging Face</a>
+    <a class="btn alt" href="#bibtex">BibTeX</a>
+  </div>
+  <div class="tagline">
+    A weight-tied looped transformer applies one block <i>T</i> times. Does loop <i>t</i> execute
+    algorithm step <i>t</i>? <b>Yes — exactly when the training budget demands one.</b>
+    The mechanism is a <i>linear computation frontier</i> whose speed is priced by the training
+    contract, and the instruments the field uses to look for it are provably blind to it.
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>Overview</h2>
+  <figure class="fig">
+    <img src="figures/gpt2img_overview.png" alt="Overview: looped transformer, computation frontier, tau scaling classes">
+    <figcaption><b>The measurement problem and the instrument.</b> Standard probes (skip, cross-loop similarity,
+    attribution) saturate at the fixed points trained loops converge to — they watch the <i>tail</i> of the loop
+    trajectory while the algorithm lives in its <i>head</i>. The convergence-time scaling τ(n,i) reads the head:
+    its growth with input length (flat / log / linear) is a mechanism signature, validated causally by
+    activation-patching damage cones.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Four findings</h2>
+  <div class="grid2">
+    <div class="finding"><h3>1 · The budget law</h3>
+      <p>Free training installs a frontier that solves <i>v</i> positions per loop, with
+      <i>v</i> ∝ (n<sub>tr</sub>/T<sub>tr</sub>)<sup>0.98±0.04</sup>, R²=0.99 — exactly 1.00 under T=n training.
+      The demanded minimum is met, never exceeded. Speed is a knob you set via the contract.</p></div>
+    <div class="finding"><h3>2 · Architecture picks the algorithm</h3>
+      <p>Standard-depth transformers learn parallel scans on this task family; weight tying flips the selection
+      to the serial frontier. At matched depth <i>and parameters</i>, untied models extrapolate worst — and fail
+      to learn A₅ at all.</p></div>
+    <div class="finding"><h3>3 · Walls are optimization objects</h3>
+      <p>NC¹-completeness costs nothing (A₅ generalizes fully); group order does (S₅'s 120×120 operator deadlocks
+      joint learning). An operator-first curriculum dissolves the wall in 10/10 seeds.</p></div>
+    <div class="finding"><h3>4 · Mechanisms are portable, not mandatable</h3>
+      <p>Warm-starting across budget contracts transfers the algorithm in every seed and re-prices its speed;
+      imposing seriality through the input schedule fails where free training succeeds.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The linear computation frontier</h2>
+  <figure class="fig">
+    <img src="figures/frontier_heatmaps.png" alt="Frontier heatmaps">
+    <figcaption>Per-(loop, position) accuracy at n=32. Each loop extends the solved prefix by a constant
+    number of positions; the slope is a per-model fingerprint set by the training contract
+    (v≈2.4 under tight log-T; exactly 1.0 under T=n; ≈2.1 under T=n/2).</figcaption>
+  </figure>
+  <figure class="fig">
+    <img src="figures/causal_cones.png" alt="Causal damage cones">
+    <figcaption>The frontier is causal: resampling the state at (position, loop) produces strictly
+    downstream damage whose cone slope independently reproduces each model's frontier speed.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>The budget law &amp; a halting rule</h2>
+  <div class="law">v &nbsp;≈&nbsp; clip( n<sub>train</sub> / T<sub>train</sub>,&nbsp; v<sub>free</sub>,&nbsp; v<sub>max</sub> )</div>
+  <div class="grid2">
+    <figure class="fig"><img src="figures/budget_law_dense.png" alt="Budget law fit">
+      <figcaption>23 models across an 8× demand range: measured speed tracks demand with exponent 0.98±0.04.</figcaption></figure>
+    <figure class="fig"><img src="figures/halting.png" alt="Halting rule">
+      <figcaption>The law is actionable: stopping at T* = ⌈n/v̂⌉ (v̂ estimated in-distribution) is near-oracle
+      and avoids overthinking collapse.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Where the walls are</h2>
+  <figure class="fig">
+    <img src="figures/gpt2img_walls.png" alt="Walls track operator size, not complexity class">
+    <figcaption>The matched-order contrast: A₅ (non-solvable, NC¹-complete) trains like the solvable groups;
+    its complexity-class twin S₅ deadlocks on operator scale — and an operator-first curriculum dissolves
+    the deadlock reliably.</figcaption>
+  </figure>
+</section>
+
+<section id="bibtex">
+  <h2>Citation</h2>
+<pre>@article{zhang2026recurrence,
+  title  = {When Does Recurrence Become an Algorithm?
+            Convergence Selection in Weight-Tied Looped Transformers},
+  author = {Zhang, Tong and Hu, Junhao and Peng, Yun and Xie, Tao},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+</section>
+
+<footer class="wrap">
+  Contact: tongzhang25@m.fudan.edu.cn · taoxie@pku.edu.cn (corresponding)<br>
+  © 2026 · <a href="https://stonezhang.com">stonezhang.com</a>
+</footer>
+</main>
+</body>
+</html>

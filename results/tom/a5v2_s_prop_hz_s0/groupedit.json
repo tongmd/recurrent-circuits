@@ -1,0 +1,47 @@
+{
+ "task": "a5",
+ "block": 1,
+ "alpha": 8.0,
+ "T": 24,
+ "results": [
+  {
+   "pair": [
+    43,
+    46
+   ],
+   "old": 10,
+   "new": 11,
+   "n_occ": 37,
+   "efficacy_flip_to_predicted": 0.188,
+   "specificity_offmask_acc": 0.283,
+   "baseline_offmask_acc": 1.0,
+   "pred_obs_IoU": 0.007
+  },
+  {
+   "pair": [
+    21,
+    42
+   ],
+   "old": 24,
+   "new": 25,
+   "n_occ": 34,
+   "efficacy_flip_to_predicted": 0.413,
+   "specificity_offmask_acc": 0.48,
+   "baseline_offmask_acc": 1.0,
+   "pred_obs_IoU": 0.01
+  },
+  {
+   "pair": [
+    18,
+    11
+   ],
+   "old": 17,
+   "new": 18,
+   "n_occ": 34,
+   "efficacy_flip_to_predicted": 0.24,
+   "specificity_offmask_acc": 0.334,
+   "baseline_offmask_acc": 1.0,
+   "pred_obs_IoU": 0.006
+  }
+ ]
+}

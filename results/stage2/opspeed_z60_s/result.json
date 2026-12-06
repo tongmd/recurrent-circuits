@@ -1,0 +1,102 @@
+{
+ "args": {
+  "task": "z60",
+  "scale": "s",
+  "tsched": "log",
+  "horizon": 0,
+  "pos": "nope",
+  "tmul": 1.0,
+  "fixedT": 0,
+  "stream": 0,
+  "deepsup": 0,
+  "inject": 1,
+  "seed": 0,
+  "stages": "2:20000",
+  "batch": 0,
+  "lr": 0.0,
+  "promote_acc": 0.98,
+  "init_from": "",
+  "outdir": "runs2/opspeed_z60_s"
+ },
+ "nparam": 445569,
+ "log": [
+  {
+   "stage": 0,
+   "nmax": 2,
+   "step": 1,
+   "loss": 4.21597,
+   "acc": 0.0,
+   "ptok": 0.0557,
+   "sec": 0
+  },
+  {
+   "stage": 0,
+   "nmax": 2,
+   "step": 501,
+   "loss": 1.88552,
+   "acc": 0.0762,
+   "ptok": 0.5381,
+   "sec": 14
+  },
+  {
+   "stage": 0,
+   "nmax": 2,
+   "step": 1001,
+   "loss": 1.69036,
+   "acc": 0.2188,
+   "ptok": 0.6094,
+   "sec": 28
+  },
+  {
+   "stage": 0,
+   "nmax": 2,
+   "step": 1501,
+   "loss": 1.28112,
+   "acc": 0.3828,
+   "ptok": 0.6914,
+   "sec": 42
+  },
+  {
+   "stage": 0,
+   "nmax": 2,
+   "step": 2001,
+   "loss": 0.87834,
+   "acc": 0.6367,
+   "ptok": 0.8184,
+   "sec": 56
+  },
+  {
+   "stage": 0,
+   "nmax": 2,
+   "step": 2501,
+   "loss": 0.02661,
+   "acc": 0.9961,
+   "ptok": 0.998,
+   "sec": 70
+  }
+ ],
+ "evals": {
+  "n16_T7": 0.0,
+  "n16_T7_ptok": 0.139,
+  "n32_T8": 0.0,
+  "n32_T8_ptok": 0.0787,
+  "n32_T12": 0.0,
+  "n32_T12_ptok": 0.0785,
+  "n32_T16": 0.0,
+  "n32_T16_ptok": 0.0786,
+  "n32_T24": 0.0,
+  "n32_T24_ptok": 0.079,
+  "n64_T9": 0.0,
+  "n64_T9_ptok": 0.0478,
+  "n64_T12": 0.0,
+  "n64_T12_ptok": 0.0474,
+  "n64_T16": 0.0,
+  "n64_T16_ptok": 0.0478,
+  "n64_T24": 0.0,
+  "n64_T24_ptok": 0.0471,
+  "n128_T10": 0.0,
+  "n128_T10_ptok": 0.0322,
+  "n256_T11": 0.0,
+  "n256_T11_ptok": 0.0243
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "args": {
+  "task": "s4",
+  "scale": "s",
+  "tsched": "prop",
+  "horizon": 0,
+  "pos": "nope",
+  "tmul": 3.0,
+  "fixedT": 0,
+  "stream": 0,
+  "deepsup": 0,
+  "inject": 1,
+  "seed": 0,
+  "stages": "4:6000,8:6000,16:8000,32:10000",
+  "batch": 0,
+  "lr": 0.0,
+  "promote_acc": 0.98,
+  "init_from": "",
+  "outdir": "runs2/s4v7_s_tmul3.0_s0"
+ },
+ "nparam": 436353,
+ "log": [
+  {
+   "stage": 0,
+   "nmax": 4,
+   "step": 1,
+   "loss": 3.39863,
+   "acc": 0.0,
+   "ptok": 0.0645,
+   "sec": 0
+  },
+  {
+   "stage": 0,
+   "nmax": 4,
+   "step": 501,
+   "loss": 1.98323,
+   "acc": 0.002,
+   "ptok": 0.3223,
+   "sec": 20
+  },
+  {
+   "stage": 0,
+   "nmax": 4,
+   "step": 1001,
+   "loss": 2.0793,
+   "acc": 0.0039,
+   "ptok": 0.395,
+   "sec": 40
+  },
+  {
+   "stage": 0,
+   "nmax": 4,
+   "step": 1501,
+   "loss": 1.11943,
+   "acc": 0.0176,
+   "ptok": 0.5073,
+   "sec": 59
+  },
+  {
+   "stage": 0,
+   "nmax": 4,
+   "step": 2001,
+   "loss": 1.12675,
+   "acc": 0.1152,
+   "ptok": 0.6592,
+   "sec": 79
+  },
+  {
+   "stage": 0,
+   "nmax": 4,
+   "step": 2501,
+   "loss": 0.00202,
+   "acc": 0.3281,
+   "ptok": 0.7681,
+   "sec": 100
+  },
+  {
+   "stage": 0,
+   "nmax": 4,
+   "step": 3001,
+   "loss": 0.0014,
+   "acc": 0.8535,
+   "ptok": 0.9595,
+   "sec": 120
+  },
+  {
+   "stage": 0,
+   "nmax": 4,
+   "step": 3501,
+   "loss": 0.02625,
+   "acc": 0.9668,
+   "ptok": 0.9907,
+   "sec": 140
+  },
+  {
+   "stage": 1,
+   "nmax": 8,
+   "step": 3502,
+   "loss": 0.4765,
+   "acc": 0.0215,
+   "ptok": 0.6917,
+   "sec": 141
+  },
+  {
+   "stage": 1,
+   "nmax": 8,
+   "step": 4002,
+   "loss": 0.01013,
+   "acc": 0.9746,
+   "ptok": 0.9961,
+   "sec": 170
+  },
+  {
+   "stage": 2,
+   "nmax": 16,
+   "step": 4003,
+   "loss": 0.00578,
+   "acc": 0.0078,
+   "ptok": 0.7178,
+   "sec": 170
+  },
+  {
+   "stage": 2,
+   "nmax": 16,
+   "step": 4503,
+   "loss": 0.00875,
+   "acc": 0.8789,
+   "ptok": 0.9834,
+   "sec": 221
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 4504,
+   "loss": 0.77759,
+   "acc": 0.0,
+   "ptok": 0.6364,
+   "sec": 222
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 5004,
+   "loss": 1.15638,
+   "acc": 0.0059,
+   "ptok": 0.7248,
+   "sec": 337
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 5504,
+   "loss": 0.04331,
+   "acc": 0.0,
+   "ptok": 0.7325,
+   "sec": 455
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 6004,
+   "loss": 2.07329,
+   "acc": 0.0,
+   "ptok": 0.4947,
+   "sec": 568
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 6504,
+   "loss": 0.10671,
+   "acc": 0.0879,
+   "ptok": 0.8573,
+   "sec": 684
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 7004,
+   "loss": 3.18272,
+   "acc": 0.0,
+   "ptok": 0.0409,
+   "sec": 801
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 7504,
+   "loss": 3.06,
+   "acc": 0.0,
+   "ptok": 0.051,
+   "sec": 916
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 8004,
+   "loss": 3.16092,
+   "acc": 0.0,
+   "ptok": 0.0415,
+   "sec": 1030
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 8504,
+   "loss": 3.16803,
+   "acc": 0.0,
+   "ptok": 0.048,
+   "sec": 1144
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 9004,
+   "loss": 3.16773,
+   "acc": 0.0,
+   "ptok": 0.0457,
+   "sec": 1257
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 9504,
+   "loss": 3.16592,
+   "acc": 0.0,
+   "ptok": 0.0466,
+   "sec": 1372
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 10004,
+   "loss": 3.16912,
+   "acc": 0.0,
+   "ptok": 0.0455,
+   "sec": 1490
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 10504,
+   "loss": 3.16035,
+   "acc": 0.0,
+   "ptok": 0.0468,
+   "sec": 1604
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 11004,
+   "loss": NaN,
+   "acc": 0.0,
+   "ptok": 0.0,
+   "sec": 1720
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 11504,
+   "loss": NaN,
+   "acc": 0.0,
+   "ptok": 0.0,
+   "sec": 1830
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 12004,
+   "loss": NaN,
+   "acc": 0.0,
+   "ptok": 0.0,
+   "sec": 1937
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 12504,
+   "loss": NaN,
+   "acc": 0.0,
+   "ptok": 0.0,
+   "sec": 2049
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 13004,
+   "loss": NaN,
+   "acc": 0.0,
+   "ptok": 0.0,
+   "sec": 2160
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 13504,
+   "loss": NaN,
+   "acc": 0.0,
+   "ptok": 0.0,
+   "sec": 2268
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 14004,
+   "loss": NaN,
+   "acc": 0.0,
+   "ptok": 0.0,
+   "sec": 2381
+  },
+  {
+   "stage": 3,
+   "nmax": 32,
+   "step": 14503,
+   "loss": NaN,
+   "acc": 0.0,
+   "ptok": 0.0,
+   "sec": 2493
+  }
+ ],
+ "evals": {
+  "n16_T48": 0.0,
+  "n16_T48_ptok": 0.0,
+  "n32_T96": 0.0,
+  "n32_T96_ptok": 0.0,
+  "n32_T12": 0.0,
+  "n32_T12_ptok": 0.0,
+  "n32_T16": 0.0,
+  "n32_T16_ptok": 0.0,
+  "n32_T24": 0.0,
+  "n32_T24_ptok": 0.0,
+  "n64_T192": 0.0,
+  "n64_T192_ptok": 0.0,
+  "n64_T12": 0.0,
+  "n64_T12_ptok": 0.0,
+  "n64_T16": 0.0,
+  "n64_T16_ptok": 0.0,
+  "n64_T24": 0.0,
+  "n64_T24_ptok": 0.0,
+  "n128_T384": 0.0,
+  "n128_T384_ptok": 0.0,
+  "n256_T768": 0.0,
+  "n256_T768_ptok": 0.0
+ }
+}

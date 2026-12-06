@@ -1,0 +1,84 @@
+{
+ "args": {
+  "task": "s4",
+  "scale": "s",
+  "tsched": "prop",
+  "horizon": 0,
+  "pos": "nope",
+  "tmul": 1.0,
+  "fixedT": 0,
+  "stream": 0,
+  "deepsup": 0,
+  "inject": 1,
+  "seed": 1,
+  "stages": "16:6000,32:8000",
+  "batch": 0,
+  "lr": 0.0,
+  "promote_acc": 0.98,
+  "init_from": "runs2/s4_s_log_inj1_s1/model.pt",
+  "outdir": "runs2/s4ann_log2prop_s1"
+ },
+ "nparam": 436353,
+ "log": [
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 1,
+   "loss": 0.00018,
+   "acc": 0.5762,
+   "ptok": 0.9644,
+   "sec": 0
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 501,
+   "loss": 8e-05,
+   "acc": 0.9922,
+   "ptok": 0.9995,
+   "sec": 21
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 502,
+   "loss": 0.00524,
+   "acc": 0.8672,
+   "ptok": 0.9943,
+   "sec": 21
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 1002,
+   "loss": 0.0003,
+   "acc": 0.998,
+   "ptok": 0.9999,
+   "sec": 63
+  }
+ ],
+ "evals": {
+  "n16_T16": 1.0,
+  "n16_T16_ptok": 1.0,
+  "n32_T32": 0.99609375,
+  "n32_T32_ptok": 0.9999,
+  "n32_T12": 0.0,
+  "n32_T12_ptok": 0.4473,
+  "n32_T16": 0.0,
+  "n32_T16_ptok": 0.5735,
+  "n32_T24": 0.0029296875,
+  "n32_T24_ptok": 0.8469,
+  "n64_T64": 0.4580078125,
+  "n64_T64_ptok": 0.9759,
+  "n64_T12": 0.0,
+  "n64_T12_ptok": 0.2433,
+  "n64_T16": 0.0,
+  "n64_T16_ptok": 0.3079,
+  "n64_T24": 0.0,
+  "n64_T24_ptok": 0.4435,
+  "n128_T128": 0.0,
+  "n128_T128_ptok": 0.5475,
+  "n256_T256": 0.0,
+  "n256_T256_ptok": 0.2944
+ }
+}

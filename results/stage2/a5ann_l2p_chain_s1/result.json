@@ -1,0 +1,237 @@
+{
+ "args": {
+  "task": "a5",
+  "scale": "s",
+  "tsched": "prop",
+  "horizon": 1,
+  "pos": "nope",
+  "tmul": 1.0,
+  "fixedT": 0,
+  "stream": 0,
+  "deepsup": 0,
+  "inject": 1,
+  "seed": 1,
+  "stages": "16:6000,32:8000",
+  "batch": 0,
+  "lr": 0.0,
+  "promote_acc": 0.98,
+  "init_from": "runs2/a5ann_prop2log_s0/model.pt",
+  "outdir": "runs2/a5ann_l2p_chain_s1"
+ },
+ "nparam": 445569,
+ "log": [
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 1,
+   "loss": 0.00055,
+   "acc": 0.0742,
+   "ptok": 0.6021,
+   "sec": 0
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 501,
+   "loss": 5e-05,
+   "acc": 0.0938,
+   "ptok": 0.8074,
+   "sec": 26
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 1001,
+   "loss": 0.00082,
+   "acc": 0.0,
+   "ptok": 0.5714,
+   "sec": 53
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 1501,
+   "loss": 0.00027,
+   "acc": 0.0,
+   "ptok": 0.6194,
+   "sec": 79
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 2001,
+   "loss": 6e-05,
+   "acc": 0.0059,
+   "ptok": 0.7517,
+   "sec": 106
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 2501,
+   "loss": 4e-05,
+   "acc": 0.041,
+   "ptok": 0.8219,
+   "sec": 132
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 3001,
+   "loss": 3e-05,
+   "acc": 0.1484,
+   "ptok": 0.8976,
+   "sec": 158
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 3501,
+   "loss": 0.00164,
+   "acc": 0.1406,
+   "ptok": 0.8939,
+   "sec": 185
+  },
+  {
+   "stage": 0,
+   "nmax": 16,
+   "step": 4001,
+   "loss": 4e-05,
+   "acc": 0.9961,
+   "ptok": 0.9998,
+   "sec": 211
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 4002,
+   "loss": 2e-05,
+   "acc": 0.0,
+   "ptok": 0.6138,
+   "sec": 212
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 4502,
+   "loss": 8e-05,
+   "acc": 0.0,
+   "ptok": 0.3126,
+   "sec": 294
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 5002,
+   "loss": 0.00178,
+   "acc": 0.0,
+   "ptok": 0.3832,
+   "sec": 371
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 5502,
+   "loss": 9e-05,
+   "acc": 0.0,
+   "ptok": 0.4404,
+   "sec": 452
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 6002,
+   "loss": 0.00907,
+   "acc": 0.0,
+   "ptok": 0.4596,
+   "sec": 532
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 6502,
+   "loss": 9e-05,
+   "acc": 0.0,
+   "ptok": 0.637,
+   "sec": 613
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 7002,
+   "loss": 4e-05,
+   "acc": 0.0,
+   "ptok": 0.6541,
+   "sec": 692
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 7502,
+   "loss": 3e-05,
+   "acc": 0.0,
+   "ptok": 0.7374,
+   "sec": 776
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 8002,
+   "loss": 0.01247,
+   "acc": 0.0,
+   "ptok": 0.721,
+   "sec": 854
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 8502,
+   "loss": 0.00226,
+   "acc": 0.0,
+   "ptok": 0.8383,
+   "sec": 932
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 9002,
+   "loss": 0.00443,
+   "acc": 0.6387,
+   "ptok": 0.9781,
+   "sec": 1010
+  },
+  {
+   "stage": 1,
+   "nmax": 32,
+   "step": 9502,
+   "loss": 0.01373,
+   "acc": 0.7402,
+   "ptok": 0.9849,
+   "sec": 1085
+  }
+ ],
+ "evals": {
+  "n16_T16": 0.998046875,
+  "n16_T16_ptok": 0.9998,
+  "n32_T32": 0.7724609375,
+  "n32_T32_ptok": 0.9864,
+  "n32_T12": 0.0,
+  "n32_T12_ptok": 0.5761,
+  "n32_T16": 0.0,
+  "n32_T16_ptok": 0.7382,
+  "n32_T24": 0.4951171875,
+  "n32_T24_ptok": 0.9669,
+  "n64_T64": 0.0,
+  "n64_T64_ptok": 0.5208,
+  "n64_T12": 0.0,
+  "n64_T12_ptok": 0.2934,
+  "n64_T16": 0.0,
+  "n64_T16_ptok": 0.3779,
+  "n64_T24": 0.0,
+  "n64_T24_ptok": 0.501,
+  "n128_T128": 0.0,
+  "n128_T128_ptok": 0.2674,
+  "n256_T256": 0.0,
+  "n256_T256_ptok": 0.143
+ }
+}

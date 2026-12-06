@@ -1,0 +1,87 @@
+{
+ "args": {
+  "task": "parity",
+  "scale": "m",
+  "tsched": "nplus",
+  "horizon": 0,
+  "pos": "nope",
+  "tmul": 1.0,
+  "fixedT": 0,
+  "stream": 1,
+  "deepsup": 0,
+  "inject": 1,
+  "seed": 3,
+  "stages": "8:6000,16:8000,24:10000",
+  "batch": 0,
+  "lr": 0.0,
+  "promote_acc": 0.98,
+  "outdir": "runs2/parity_m_stream_s3"
+ },
+ "nparam": 1719041,
+ "log": [
+  {
+   "stage": 0,
+   "nmax": 8,
+   "step": 1,
+   "loss": 2.8083,
+   "acc": 0.002,
+   "ptok": 0.5613,
+   "sec": 0
+  },
+  {
+   "stage": 0,
+   "nmax": 8,
+   "step": 501,
+   "loss": 0.00014,
+   "acc": 1.0,
+   "ptok": 1.0,
+   "sec": 17
+  },
+  {
+   "stage": 1,
+   "nmax": 16,
+   "step": 502,
+   "loss": 0.00117,
+   "acc": 0.9258,
+   "ptok": 0.9935,
+   "sec": 17
+  },
+  {
+   "stage": 1,
+   "nmax": 16,
+   "step": 1002,
+   "loss": 6e-05,
+   "acc": 1.0,
+   "ptok": 1.0,
+   "sec": 52
+  },
+  {
+   "stage": 2,
+   "nmax": 24,
+   "step": 1003,
+   "loss": 6e-05,
+   "acc": 1.0,
+   "ptok": 1.0,
+   "sec": 52
+  },
+  {
+   "stage": 2,
+   "nmax": 24,
+   "step": 1503,
+   "loss": 3e-05,
+   "acc": 1.0,
+   "ptok": 1.0,
+   "sec": 122
+  }
+ ],
+ "evals": {
+  "n16_T18": 1.0,
+  "n16_T18_ptok": 1.0,
+  "n32_T34": 1.0,
+  "n32_T34_ptok": 1.0,
+  "n64_T66": 0.5458984375,
+  "n64_T66_ptok": 0.9664,
+  "n128_T130": 0.0,
+  "n128_T130_ptok": 0.7432
+ }
+}

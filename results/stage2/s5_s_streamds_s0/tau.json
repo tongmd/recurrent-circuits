@@ -1,0 +1,1 @@
+{"taus": {"8": {"acc": 0.0, "T": 10}, "16": {"acc": 0.0, "T": 18}, "32": {"acc": 0.0, "T": 34}, "64": {"acc": 0.0, "T": 66}, "128": {"acc": 0.0, "T": 130}}, "tau_slope_log2": null, "tau_slope_n": null, "frontier_n": null, "skip": null}
