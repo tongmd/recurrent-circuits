@@ -1,150 +1,869 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When Does Recurrence Become an Algorithm?</title>
-<meta name="description" content="Convergence Selection in Weight-Tied Looped Transformers — the budget law, linear computation frontiers, and head instruments for loop mechanisms.">
-<style>
-  :root { --ink:#1a1a1a; --muted:#666; --accent:#0b5fa5; --bg:#fdfdfc; --card:#f4f3f0; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 64px 0 28px; text-align: center; }
-  h1 { font-size: 2.0rem; line-height:1.25; margin: 0 0 8px; }
-  .subtitle { font-size: 1.15rem; color: var(--muted); font-style: italic; margin-bottom: 20px; }
-  .authors { font-size: 1.02rem; margin: 14px 0 4px; }
-  .authors b { font-weight: 600; }
-  .affil { color: var(--muted); font-size: .92rem; }
-  .links { margin: 22px 0 6px; }
-  .btn { display:inline-block; margin: 4px 6px; padding: 8px 18px; border-radius: 22px;
-         background: var(--ink); color:#fff; text-decoration:none; font-family: -apple-system, Helvetica, sans-serif; font-size:.9rem; }
-  .btn.alt { background:#fff; color:var(--ink); border:1.5px solid var(--ink); }
-  .tagline { margin: 26px auto 0; max-width: 700px; font-size: 1.06rem; padding: 14px 20px;
-             background: var(--card); border-radius: 10px; }
-  section { margin: 40px 0; }
-  h2 { font-size: 1.35rem; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
-  .fig { margin: 22px 0; text-align:center; }
-  .fig img { max-width: 100%; border-radius: 6px; box-shadow: 0 1px 8px rgba(0,0,0,.09); }
-  .fig figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; text-align:left; }
-  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
-  @media (max-width: 700px){ .grid2 { grid-template-columns: 1fr; } }
-  .finding { background: var(--card); border-radius: 10px; padding: 16px 18px; }
-  .finding h3 { margin: 0 0 6px; font-size: 1.02rem; }
-  .finding p { margin: 0; font-size: .95rem; }
-  .law { text-align:center; font-size: 1.25rem; margin: 18px 0; font-style: italic; }
-  pre { background:#2d2d2d; color:#eee; padding: 14px 16px; border-radius: 8px; overflow-x:auto; font-size:.82rem; }
-  footer { margin: 56px 0 32px; color: var(--muted); font-size: .88rem; text-align: center; }
-  a { color: var(--accent); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <meta name="theme-color" content="#F7F5F0">
+  <title>When Does Recurrence Become an Algorithm?</title>
+  <meta name="description" content="Convergence Selection in Weight-Tied Looped Transformers: how training loop budgets govern computation frontier speed, causal cones, and test-time halting.">
+  <link rel="canonical" href="https://recurrent-circuits.stonezhang.com/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://recurrent-circuits.stonezhang.com/">
+  <meta property="og:title" content="When Does Recurrence Become an Algorithm?">
+  <meta property="og:description" content="Convergence Selection in Weight-Tied Looped Transformers — interactive computation frontiers, training-budget scaling law, causal cones, and test-time halting.">
+  <meta name="citation_title" content="When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_author" content="Tong Zhang">
+  <meta name="citation_author" content="Junhao Hu">
+  <meta name="citation_author" content="Yun Peng">
+  <meta name="citation_author" content="Tao Xie">
+  <link rel="preload" href="./assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" data-cfasync="false" defer></script>
+  <script src="./app.js" data-cfasync="false" defer></script>
+  <script src="./presentation.js" data-cfasync="false" defer></script>
 </head>
 <body>
-<header class="wrap">
-  <h1>When Does Recurrence Become an&nbsp;Algorithm?</h1>
-  <div class="subtitle">Convergence Selection in Weight-Tied Looped Transformers</div>
-  <div class="authors">
-    <b>Tong Zhang</b><sup>1</sup> &nbsp;·&nbsp; Junhao Hu<sup>2</sup> &nbsp;·&nbsp; Yun Peng<sup>1</sup> &nbsp;·&nbsp; Tao Xie<sup>2&#8224;</sup>
-  </div>
-  <div class="affil"><sup>1</sup>Fudan University &nbsp;&nbsp; <sup>2</sup>Peking University &nbsp;&nbsp; <sup>&#8224;</sup>corresponding</div>
-  <div class="links">
-    <a class="btn" href="paper.pdf">📄 Paper (PDF)</a>
-    <a class="btn alt" href="https://huggingface.co/StoneZhang/recurrent-convergence-selection">🤗 Hugging Face</a>
-    <a class="btn alt" href="#bibtex">BibTeX</a>
-  </div>
-  <div class="tagline">
-    A weight-tied looped transformer applies one block <i>T</i> times. Does loop <i>t</i> execute
-    algorithm step <i>t</i>? <b>Yes — exactly when the training budget demands one.</b>
-    The mechanism is a <i>linear computation frontier</i> whose speed is priced by the training
-    contract, and the instruments the field uses to look for it are provably blind to it.
+<a class="skip-link" href="#main">
+  <span class="en" lang="en">Skip to content</span>
+  <span class="zh" lang="zh-CN">跳至正文</span>
+</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://stonezhang.com/">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="33" height="33" rx="9" fill="#FFFFFF" stroke="#DFD9CC" stroke-width="1.5"/>
+        <circle cx="18" cy="18" r="9.5" stroke="#1D3557" stroke-width="2.2" stroke-dasharray="46 12" stroke-linecap="round"/>
+        <path d="M23 11.2L26.8 11.6L25.4 15.2" stroke="#1D3557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18" cy="18" r="3.2" fill="#C83E2B"/>
+      </svg>
+      <span>
+        <span class="en" lang="en">Recurrent Circuits</span>
+        <span class="zh" lang="zh-CN">循环电路</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#film" data-presentation-label>Presentation</a>
+      <a href="#frontier">
+        <span class="en" lang="en">Frontier</span>
+        <span class="zh" lang="zh-CN">计算前沿</span>
+      </a>
+      <a href="#budget-law">
+        <span class="en" lang="en">Budget Law</span>
+        <span class="zh" lang="zh-CN">预算标度律</span>
+      </a>
+      <a href="#interventions">
+        <span class="en" lang="en">Interventions</span>
+        <span class="zh" lang="zh-CN">因果干预</span>
+      </a>
+      <a href="#halting">
+        <span class="en" lang="en">Halting</span>
+        <span class="zh" lang="zh-CN">停机与过思考</span>
+      </a>
+      <a href="#bibtex">
+        <span class="en" lang="en">Citation</span>
+        <span class="zh" lang="zh-CN">引用</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+      <a class="btn btn-primary header-cta" href="https://arxiv.org/abs/2607.20594" target="_blank" rel="noopener">
+        <span>arXiv</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main">
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="en" lang="en">Weight-Tied Looped Transformers · arXiv:2607.20594</span>
+          <span class="zh" lang="zh-CN">权重共享循环 Transformer · arXiv:2607.20594</span>
+        </p>
 
-<section>
-  <h2>Overview</h2>
-  <figure class="fig">
-    <img src="figures/gpt2img_overview.png" alt="Overview: looped transformer, computation frontier, tau scaling classes">
-    <figcaption><b>The measurement problem and the instrument.</b> Standard probes (skip, cross-loop similarity,
-    attribution) saturate at the fixed points trained loops converge to — they watch the <i>tail</i> of the loop
-    trajectory while the algorithm lives in its <i>head</i>. The convergence-time scaling τ(n,i) reads the head:
-    its growth with input length (flat / log / linear) is a mechanism signature, validated causally by
-    activation-patching damage cones.</figcaption>
-  </figure>
-</section>
+        <h1 id="hero-title" class="hero-title">
+          <span class="en" lang="en">When Does Recurrence Become an <em>Algorithm</em>?</span>
+          <span class="zh" lang="zh-CN">循环何时成为<em>算法</em>？</span>
+        </h1>
 
-<section>
-  <h2>Four findings</h2>
-  <div class="grid2">
-    <div class="finding"><h3>1 · The budget law</h3>
-      <p>Free training installs a frontier that solves <i>v</i> positions per loop, with
-      <i>v</i> ∝ (n<sub>tr</sub>/T<sub>tr</sub>)<sup>0.98±0.04</sup>, R²=0.99 — exactly 1.00 under T=n training.
-      The demanded minimum is met, never exceeded. Speed is a knob you set via the contract.</p></div>
-    <div class="finding"><h3>2 · Architecture picks the algorithm</h3>
-      <p>Standard-depth transformers learn parallel scans on this task family; weight tying flips the selection
-      to the serial frontier. At matched depth <i>and parameters</i>, untied models extrapolate worst — and fail
-      to learn A₅ at all.</p></div>
-    <div class="finding"><h3>3 · Walls are optimization objects</h3>
-      <p>NC¹-completeness costs nothing (A₅ generalizes fully); group order does (S₅'s 120×120 operator deadlocks
-      joint learning). An operator-first curriculum dissolves the wall in 10/10 seeds.</p></div>
-    <div class="finding"><h3>4 · Mechanisms are portable, not mandatable</h3>
-      <p>Warm-starting across budget contracts transfers the algorithm in every seed and re-prices its speed;
-      imposing seriality through the input schedule fails where free training succeeds.</p></div>
-  </div>
-</section>
+        <p class="hero-subtitle">
+          <span class="en" lang="en">Convergence Selection in Weight-Tied Looped Transformers</span>
+          <span class="zh" lang="zh-CN">权重共享循环 Transformer 中的收敛选择机制</span>
+        </p>
 
-<section>
-  <h2>The linear computation frontier</h2>
-  <figure class="fig">
-    <img src="figures/frontier_heatmaps.png" alt="Frontier heatmaps">
-    <figcaption>Per-(loop, position) accuracy at n=32. Each loop extends the solved prefix by a constant
-    number of positions; the slope is a per-model fingerprint set by the training contract
-    (v≈2.4 under tight log-T; exactly 1.0 under T=n; ≈2.1 under T=n/2).</figcaption>
-  </figure>
-  <figure class="fig">
-    <img src="figures/causal_cones.png" alt="Causal damage cones">
-    <figcaption>The frontier is causal: resampling the state at (position, loop) produces strictly
-    downstream damage whose cone slope independently reproduces each model's frontier speed.</figcaption>
-  </figure>
-</section>
+        <p class="hero-thesis">
+          <span class="en" lang="en">Applying the same transformer block repeatedly gives a model more compute, but a correct final answer hides what each extra loop actually did. By decoding intermediate predictions across every recurrent step, we observe a moving <strong>computation frontier</strong> whose speed is selected directly by the training loop budget.</span>
+          <span class="zh" lang="zh-CN">反复调用同一个 Transformer 模块能赋予模型更多计算步数，但仅看最终答案无法分辨每一步循环究竟做了什么。通过在每一步解码中间预测，我们观测到一条随循环推进的<strong>计算前沿（computation frontier）</strong>，其推进速度由训练时的循环预算直接决定。</span>
+        </p>
 
-<section>
-  <h2>The budget law &amp; a halting rule</h2>
-  <div class="law">v &nbsp;≈&nbsp; clip( n<sub>train</sub> / T<sub>train</sub>,&nbsp; v<sub>free</sub>,&nbsp; v<sub>max</sub> )</div>
-  <div class="grid2">
-    <figure class="fig"><img src="figures/budget_law_dense.png" alt="Budget law fit">
-      <figcaption>23 models across an 8× demand range: measured speed tracks demand with exponent 0.98±0.04.</figcaption></figure>
-    <figure class="fig"><img src="figures/halting.png" alt="Halting rule">
-      <figcaption>The law is actionable: stopping at T* = ⌈n/v̂⌉ (v̂ estimated in-distribution) is near-oracle
-      and avoids overthinking collapse.</figcaption></figure>
-  </div>
-</section>
+        <div class="authors-block">
+          <p class="authors">
+            <a href="https://stonezhang.com/"><span class="en" lang="en">Tong Zhang</span><span class="zh" lang="zh-CN">张桐</span></a><sup>1</sup>
+            &nbsp;·&nbsp;
+            <span class="en" lang="en">Junhao Hu</span><span class="zh" lang="zh-CN">胡俊豪</span><sup>2</sup>
+            &nbsp;·&nbsp;
+            <span class="en" lang="en">Yun Peng</span><span class="zh" lang="zh-CN">彭云</span><sup>1</sup>
+            &nbsp;·&nbsp;
+            <span class="en" lang="en">Tao Xie</span><span class="zh" lang="zh-CN">谢涛</span><sup>2</sup>
+          </p>
+          <p class="affiliations">
+            <span><sup>1</sup><span class="en" lang="en">Fudan University</span><span class="zh" lang="zh-CN">复旦大学</span></span>
+            <span><sup>2</sup><span class="en" lang="en">Peking University</span><span class="zh" lang="zh-CN">北京大学</span></span>
+            <span class="sep">·</span>
+            <time datetime="2026-07-22">
+              <span class="en" lang="en">July 22, 2026</span>
+              <span class="zh" lang="zh-CN">2026年7月22日</span>
+            </time>
+          </p>
+        </div>
 
-<section>
-  <h2>Where the walls are</h2>
-  <figure class="fig">
-    <img src="figures/gpt2img_walls.png" alt="Walls track operator size, not complexity class">
-    <figcaption>The matched-order contrast: A₅ (non-solvable, NC¹-complete) trains like the solvable groups;
-    its complexity-class twin S₅ deadlocks on operator scale — and an operator-first curriculum dissolves
-    the deadlock reliably.</figcaption>
-  </figure>
-</section>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2607.20594" target="_blank" rel="noopener">
+            <span class="en" lang="en">Read Paper on arXiv</span>
+            <span class="zh" lang="zh-CN">阅读 arXiv 论文</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-secondary" href="#frontier">
+            <span class="en" lang="en">Explore Frontier Data</span>
+            <span class="zh" lang="zh-CN">探索计算前沿数据</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
 
-<section id="bibtex">
-  <h2>Citation</h2>
-<pre>@article{zhang2026recurrence,
-  title  = {When Does Recurrence Become an Algorithm?
-            Convergence Selection in Weight-Tied Looped Transformers},
-  author = {Zhang, Tong and Hu, Junhao and Peng, Yun and Xie, Tao},
-  year   = {2026},
-  note   = {Preprint}
+        <div class="hero-links">
+          <a class="text-link" href="#film">
+            <svg width="15" height="15" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M7.2 5.8v6.4l5.4-3.2z" fill="currentColor"/>
+            </svg>
+            <span class="en" lang="en">Presentation</span>
+            <span class="zh" lang="zh-CN">演示</span>
+          </a>
+          <a class="text-link" href="https://github.com/tongmd/recurrent-circuits" target="_blank" rel="noopener">
+            <span>GitHub</span> <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="https://huggingface.co/StoneZhang/recurrent-convergence-selection" target="_blank" rel="noopener">
+            <span>Hugging Face</span> <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="#bibtex">
+            <span class="en" lang="en">BibTeX</span>
+            <span class="zh" lang="zh-CN">引用</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE HERO VECTOR DIAGRAM (driven by real frontier.json matrices) -->
+      <div class="hero-diagram-card">
+        <div class="card-topbar">
+          <span>
+            <span class="en" lang="en">Live Frontier Trajectory · S₄ &amp; A₅ (n = 32)</span>
+            <span class="zh" lang="zh-CN">实测计算前沿轨迹 · S₄ 与 A₅ (n = 32)</span>
+          </span>
+          <span class="live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="en" lang="en">Real Data</span>
+            <span class="zh" lang="zh-CN">真实实验数据</span>
+          </span>
+        </div>
+
+        <div class="hero-diagram-body">
+          <svg id="hero-frontier-svg" class="hero-svg" role="img" aria-label="Interactive weight-tied looped transformer computation frontier diagram"></svg>
+        </div>
+
+        <div class="hero-controls">
+          <div class="seg-group" role="group" aria-label="Training budget regime">
+            <button type="button" class="seg-btn" data-hero-regime="s4_tmul2" aria-pressed="false">T = 2n</button>
+            <button type="button" class="seg-btn" data-hero-regime="s4_prop" aria-pressed="false">T = n</button>
+            <button type="button" class="seg-btn" data-hero-regime="s4_tmul05" aria-pressed="true">T = n/2</button>
+            <button type="button" class="seg-btn" data-hero-regime="s4_log" aria-pressed="false">log-T</button>
+          </div>
+
+          <div class="loop-slider-wrap">
+            <button type="button" id="hero-play-btn" class="play-btn" aria-pressed="false" aria-label="Play loop animation">
+              <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1.2v7.6L8.8 5z" fill="currentColor"/></svg>
+            </button>
+            <input id="hero-loop-slider" class="loop-slider" type="range" min="0" max="21" value="8" aria-label="Loop step">
+            <span id="hero-loop-readout" class="loop-readout">t=8 · f=16/32</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY METRICS STRIP -->
+    <div class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-value">0.98 ± 0.04</div>
+        <div class="metric-label">
+          <span class="en" lang="en">Budget-Law Scaling Exponent (R² = 0.99)</span>
+          <span class="zh" lang="zh-CN">训练预算标度律指数（R² = 0.99）</span>
+        </div>
+        <p class="metric-desc">
+          <span class="en" lang="en">Across 23 rate-measurable S₄ models, frontier speed v scales nearly one-to-one with nominal training demand d = n/T.</span>
+          <span class="zh" lang="zh-CN">在 23 个可测速的 S₄ 模型中，计算前沿推进速度 v 与名义训练需求 d = n/T 近似呈 1:1 幂律比例关系。</span>
+        </p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-value accent">v · t ≈ i</div>
+        <div class="metric-label">
+          <span class="en" lang="en">Frontier-Aligned Causal Cones</span>
+          <span class="zh" lang="zh-CN">与前沿对齐的因果锥</span>
+        </div>
+        <p class="metric-desc">
+          <span class="en" lang="en">State replacement causes peak downstream damage (up to 30.7 positions) along the exact diagonal boundary tracked by the frontier.</span>
+          <span class="zh" lang="zh-CN">隐状态替换实验表明，下游损伤峰值（最高影响 30.7 个位置）精确沿着计算前沿的对角线边界传播。</span>
+        </p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-value">98.4% @ T/2</div>
+        <div class="metric-label">
+          <span class="en" lang="en">Frontier-Speed Test-Time Halting</span>
+          <span class="zh" lang="zh-CN">基于前沿速度的测试时停机规则</span>
+        </div>
+        <p class="metric-desc">
+          <span class="en" lang="en">Allocating T* = ⌈n/v̂⌉ + s avoids post-completion overthinking: matching oracle accuracy on S₄ (n=64) in half the loops.</span>
+          <span class="zh" lang="zh-CN">按 T* = ⌈n/v̂⌉ + s 分配测试循环可避开过思考退化：在 S₄ (n=64) 上用一半步数达到接近搜索上界的 98.4% 准确率。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTATION VIDEO (TongLab YouTube embed, language-synced captions via presentation.js) -->
+  <section id="film" class="film-section wrap" aria-labelledby="film-heading">
+    <div class="section-header">
+      <p class="eyebrow">
+        <span class="en" lang="en">Research Overview</span>
+        <span class="zh" lang="zh-CN">研究讲解</span>
+      </p>
+      <h2 id="film-heading" class="section-title">
+        <span class="en" lang="en">Presentation</span>
+        <span class="zh" lang="zh-CN">演示</span>
+      </h2>
+    </div>
+    <div class="film-frame-card">
+      <div class="film-aspect">
+        <iframe
+          class="presentation-embed"
+          title="When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers"
+          loading="lazy"
+          src="https://www.youtube-nocookie.com/embed/ZtJ-TIymh7w?playsinline=1&amp;cc_load_policy=1&amp;cc_lang_pref=en&amp;rel=0&amp;hl=en&amp;enablejsapi=1&amp;origin=https%3A%2F%2Frecurrent-circuits.stonezhang.com"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PRE-CONVERGENCE FRONTIER -->
+  <section id="frontier" class="section wrap" aria-labelledby="frontier-heading">
+    <div class="section-header">
+      <p class="eyebrow">
+        <span class="en" lang="en">01 · Pre-Convergence Measurement</span>
+        <span class="zh" lang="zh-CN">01 · 收敛前过程观测</span>
+      </p>
+      <h2 id="frontier-heading" class="section-title">
+        <span class="en" lang="en">Watching the computation frontier move before the answer settles</span>
+        <span class="zh" lang="zh-CN">在答案收敛之前，看见计算前沿的推进</span>
+      </h2>
+      <p class="section-lead">
+        <span class="en" lang="en">Why can’t we just probe the end of a recurrent trajectory? Once a trajectory reaches an exact fixed point h* = F(h*, e), skipping another step changes nothing and local derivatives become identical across every later loop. Our instrument looks earlier: decoding every prefix product after every single loop on finite-group composition tasks (S₄, A₅, S₅, ℤ₆₀).</span>
+        <span class="zh" lang="zh-CN">为什么不能只观测循环轨迹的终点？一旦隐状态进入精确不动点 h* = F(h*, e)，后续循环不再改变状态，局部导数也完全相同，无法回溯此前发生的计算。我们将观测提前：在有限群前缀复合任务（S₄、A₅、S₅、ℤ₆₀）上，于每一步循环后解码所有位置，追踪最长连续正确前缀的边界。</span>
+      </p>
+    </div>
+
+    <!-- Crisp Native SVG Conceptual Schematic: Fixed-Point Blindness vs Moving Frontier -->
+    <div class="viz-card">
+      <div class="viz-toolbar">
+        <div class="viz-title-group">
+          <span class="viz-title">
+            <span class="en" lang="en">Why Endpoint Probes Miss the Algorithm</span>
+            <span class="zh" lang="zh-CN">为何仅观测终点会丢失算法过程</span>
+          </span>
+          <span class="viz-subtitle">
+            <span class="en" lang="en">Exact fixed-point tail vs. step-by-step prefix decoding across recurrent depth</span>
+            <span class="zh" lang="zh-CN">不动点静默尾部与逐循环步前沿解码的对比</span>
+          </span>
+        </div>
+        <div class="equation-box" style="margin:0; padding:6px 14px; font-size:0.86rem;">
+          <span>h* = F(h*, e)</span>
+        </div>
+      </div>
+      <div class="viz-stage">
+        <svg class="viz-svg" viewBox="0 0 940 176" role="img" aria-label="Comparison between fixed-point endpoint probing and pre-convergence frontier decoding">
+          <!-- Left: Prefix Composition Task -->
+          <rect x="12" y="16" width="276" height="144" rx="10" fill="#faf8f3" stroke="#dfd9cc" stroke-width="1.2"/>
+          <text x="28" y="39" fill="#1d3557" font-family="var(--mono)" font-size="10.5" font-weight="650">GROUP PREFIX PRODUCT</text>
+          <text x="28" y="64" fill="#14181f" font-family="var(--mono)" font-size="12">x = [ g₁,  g₂,  g₃,  …,  gₙ ]</text>
+          <text x="28" y="88" fill="#646c77" font-family="var(--mono)" font-size="11.5">y₁ = g₁</text>
+          <text x="28" y="108" fill="#646c77" font-family="var(--mono)" font-size="11.5">y₂ = g₁ ∘ g₂</text>
+          <text x="28" y="128" fill="#1d3557" font-family="var(--mono)" font-size="11.5" font-weight="600">yᵢ = g₁ ∘ g₂ ∘ … ∘ gᵢ</text>
+          <text x="28" y="149" fill="#78808b" font-family="var(--sans)" font-size="10.5">Exact supervision at every token i ∈ {1…n}</text>
+
+          <!-- Arrow 1 -->
+          <line x1="288" y1="88" x2="322" y2="88" stroke="#bfb6a4" stroke-width="1.6"/>
+          <polygon points="322,84 330,88 322,92" fill="#bfb6a4"/>
+
+          <!-- Middle: Pre-Convergence Active Window -->
+          <rect x="332" y="16" width="326" height="144" rx="10" fill="#ebf0f6" stroke="#1d3557" stroke-width="1.4"/>
+          <text x="348" y="39" fill="#1d3557" font-family="var(--mono)" font-size="10.5" font-weight="650">ACTIVE COMPUTATION WINDOW (t &lt; T*)</text>
+          <!-- Mini step bars advancing -->
+          <text x="348" y="66" fill="#3e4550" font-family="var(--mono)" font-size="10">t = 1</text>
+          <rect x="392" y="55" width="44" height="13" rx="3" fill="#1d3557"/>
+          <rect x="438" y="55" width="196" height="13" rx="3" fill="#dce5ef"/>
+
+          <text x="348" y="90" fill="#3e4550" font-family="var(--mono)" font-size="10">t = 4</text>
+          <rect x="392" y="79" width="108" height="13" rx="3" fill="#1d3557"/>
+          <rect x="502" y="79" width="132" height="13" rx="3" fill="#dce5ef"/>
+
+          <text x="348" y="114" fill="#3e4550" font-family="var(--mono)" font-size="10">t = 8</text>
+          <rect x="392" y="103" width="176" height="13" rx="3" fill="#1d3557"/>
+          <rect x="570" y="103" width="64" height="13" rx="3" fill="#dce5ef"/>
+
+          <text x="348" y="138" fill="#3e4550" font-family="var(--mono)" font-size="10">t = 12</text>
+          <rect x="392" y="127" width="242" height="13" rx="3" fill="#1d3557"/>
+
+          <!-- Crimson frontier diagonal -->
+          <line x1="436" y1="53" x2="634" y2="142" stroke="#c83e2b" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="436" cy="61" r="3.2" fill="#c83e2b"/>
+          <circle cx="500" cy="85" r="3.2" fill="#c83e2b"/>
+          <circle cx="568" cy="109" r="3.2" fill="#c83e2b"/>
+          <circle cx="634" cy="133" r="3.2" fill="#c83e2b"/>
+          <text x="646" y="153" text-anchor="end" fill="#c83e2b" font-family="var(--mono)" font-size="9.5" font-weight="650">slope = frontier speed v</text>
+
+          <!-- Arrow 2 -->
+          <line x1="658" y1="88" x2="690" y2="88" stroke="#bfb6a4" stroke-width="1.6"/>
+          <polygon points="690,84 698,88 690,92" fill="#bfb6a4"/>
+
+          <!-- Right: Quiet Fixed-Point Tail -->
+          <rect x="700" y="16" width="228" height="144" rx="10" fill="#fcf0ee" stroke="#ecc0b9" stroke-width="1.2"/>
+          <text x="716" y="39" fill="#c83e2b" font-family="var(--mono)" font-size="10.5" font-weight="650">FIXED-POINT TAIL (t ≥ T*)</text>
+          <path d="M 720 112 C 745 78, 770 72, 815 72 L 908 72" fill="none" stroke="#c83e2b" stroke-width="2.2"/>
+          <line x1="720" y1="126" x2="908" y2="126" stroke="#dfd9cc" stroke-width="1"/>
+          <circle cx="815" cy="72" r="4" fill="#c83e2b"/>
+          <text x="815" y="60" text-anchor="middle" fill="#14181f" font-family="var(--mono)" font-size="10">h⁽ᵗ⁾ = h*</text>
+          <text x="716" y="102" fill="#646c77" font-family="var(--mono)" font-size="10">‖h⁽ᵗ⁺¹⁾ − h⁽ᵗ⁾‖ → 0</text>
+          <text x="716" y="146" fill="#7a3127" font-family="var(--sans)" font-size="10.5">Identical local Jacobian; hides history</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Interactive Real Frontier Heatmap Explorer -->
+    <div class="viz-card">
+      <div class="viz-toolbar">
+        <div class="viz-title-group">
+          <span class="viz-title">
+            <span class="en" lang="en">Interactive Loop-by-Position Accuracy Heatmaps (n = 32)</span>
+            <span class="zh" lang="zh-CN">交互式循环步 × 序列位置准确率热力图（n = 32）</span>
+          </span>
+          <span class="viz-subtitle">
+            <span class="en" lang="en">Hover any cell to inspect real batch accuracy and contiguous solved-prefix frontier</span>
+            <span class="zh" lang="zh-CN">悬停任意单元格查看真实批次准确率与连续正确前缀前沿</span>
+          </span>
+        </div>
+
+        <div class="seg-group" role="tablist" aria-label="Frontier model view">
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="compare" aria-selected="true">
+            <span class="en" lang="en">Compare 4 Regimes</span>
+            <span class="zh" lang="zh-CN">四预算对比</span>
+          </button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_tmul2" aria-selected="false">S₄ · 2n</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_prop" aria-selected="false">S₄ · n</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_tmul05" aria-selected="false">S₄ · n/2</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_log" aria-selected="false">S₄ · log-T</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="a5_prop" aria-selected="false">A₅ · n</button>
+        </div>
+      </div>
+
+      <div class="viz-stage">
+        <svg id="frontier-explorer-svg" class="viz-svg" role="img" aria-label="Loop-by-position accuracy heatmaps with crimson computation frontier"></svg>
+      </div>
+
+      <div class="viz-footer">
+        <span id="frontier-inspector" class="inspector-bar">
+          <span class="en" lang="en">Hover any cell in the heatmap to inspect exact accuracy &amp; frontier index</span>
+          <span class="zh" lang="zh-CN">将鼠标移至热力图任意格子，查看精确准确率与前沿位置</span>
+        </span>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch" style="background:#f4f1ea;border:1px solid #cfc7b6"></span>0%</span>
+          <span class="legend-item"><span class="swatch" style="background:#5680ae"></span>70%</span>
+          <span class="legend-item"><span class="swatch" style="background:#1d3557"></span>100%</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#c83e2b"></span><span class="en" lang="en">Contiguous correct frontier</span><span class="zh" lang="zh-CN">连续正确前沿</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BUDGET LAW + TABLE 1 -->
+  <section id="budget-law" class="section wrap" aria-labelledby="budget-heading">
+    <div class="section-header">
+      <p class="eyebrow">
+        <span class="en" lang="en">02 · Convergence Selection</span>
+        <span class="zh" lang="zh-CN">02 · 收敛选择与预算标度律</span>
+      </p>
+      <h2 id="budget-heading" class="section-title">
+        <span class="en" lang="en">A training budget becomes pressure on each recurrent update</span>
+        <span class="zh" lang="zh-CN">训练循环预算直接决定每步更新的计算速度</span>
+      </h2>
+      <p class="section-lead">
+        <span class="en" lang="en">When training allocates T = ⌈m·n⌉ loops to a sequence of length n, each shared update faces a nominal demand d = n/T = 1/m positions per loop. Across 23 rate-measurable S₄ models out of 27 attempted arms, measured frontier speed tracks nominal demand with a fitted power-law exponent of 0.98 ± 0.04 (R² = 0.99).</span>
+        <span class="zh" lang="zh-CN">当训练为长度为 n 的序列分配 T = ⌈m·n⌉ 步循环时，每步权重共享更新面临名义需求 d = n/T = 1/m（位置/步）。在 27 个训练分支中的 23 个可测速 S₄ 模型上，实测前沿速度与名义训练需求服从幂律关系，拟合指数为 0.98 ± 0.04（R² = 0.99）。</span>
+      </p>
+    </div>
+
+    <div class="split-grid">
+      <!-- Interactive Log-Log Budget Law SVG -->
+      <div class="viz-card" style="margin-top:0;">
+        <div class="viz-toolbar">
+          <div class="viz-title-group">
+            <span class="viz-title">
+              <span class="en" lang="en">Frontier Speed vs. Nominal Demand (23 S₄ Models)</span>
+              <span class="zh" lang="zh-CN">前沿速度 vs. 名义训练需求（23 个 S₄ 模型）</span>
+            </span>
+            <span class="viz-subtitle">
+              <span class="en" lang="en">Log-log regression over densified proportional schedules</span>
+              <span class="zh" lang="zh-CN">加密比例预算上的双对数拟合</span>
+            </span>
+          </div>
+        </div>
+        <div class="viz-stage" style="padding:18px 18px 12px;">
+          <svg id="budget-law-svg" class="viz-svg" role="img" aria-label="Log-log plot of measured frontier speed against nominal training demand"></svg>
+        </div>
+        <div class="viz-footer">
+          <span id="budget-inspector" class="inspector-bar">
+            <span class="en" lang="en">Hover any model point to inspect schedule, demand d, and speed v</span>
+            <span class="zh" lang="zh-CN">悬停任意散点查看训练预算、需求 d 与前沿速度 v</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Structured Table 1 (Replaces raw PDF screenshot manuscript-page-15.webp!) -->
+      <div class="table-card">
+        <div class="viz-toolbar">
+          <div class="viz-title-group">
+            <span class="viz-title">
+              <span class="en" lang="en">Table 1 · Frontier Rates Across Groups &amp; Training Budgets</span>
+              <span class="zh" lang="zh-CN">表 1 · 不同群任务与训练预算下的计算前沿速度</span>
+            </span>
+            <span class="viz-subtitle">
+              <span class="en" lang="en">Median across models [range] over n ∈ {16, 32, 64}; frac.@64 = solved prefix fraction at n = 64</span>
+              <span class="zh" lang="zh-CN">模型间中位数 [范围]（n ∈ {16, 32, 64}）；frac.@64 为 n = 64 时的已解前缀比例</span>
+            </span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><span class="en" lang="en">Group</span><span class="zh" lang="zh-CN">群任务</span></th>
+                <th><span class="en" lang="en">Budget (d)</span><span class="zh" lang="zh-CN">预算 (d)</span></th>
+                <th><span class="en" lang="en">Models</span><span class="zh" lang="zh-CN">可测</span></th>
+                <th><span class="en" lang="en">Rate [range]</span><span class="zh" lang="zh-CN">前沿速度 [范围]</span></th>
+                <th>frac.@64</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill">S₄ · S</span></td>
+                <td class="mono">T = 2n (0.5)</td>
+                <td class="mono">3 / 4</td>
+                <td class="mono highlight-val">0.51 [0.51, 0.52]</td>
+                <td class="mono">0.54</td>
+              </tr>
+              <tr>
+                <td><span class="pill">S₄ · S</span></td>
+                <td class="mono">T = n (1.0)</td>
+                <td class="mono">2 / 2</td>
+                <td class="mono highlight-val">1.00 [1.00, 1.00]</td>
+                <td class="mono">0.71</td>
+              </tr>
+              <tr>
+                <td><span class="pill">S₄ · S</span></td>
+                <td class="mono">T = n/2 (2.0)</td>
+                <td class="mono">4 / 4</td>
+                <td class="mono highlight-val">2.00 [1.93, 2.13]</td>
+                <td class="mono">0.10</td>
+              </tr>
+              <tr>
+                <td><span class="pill">S₄ · S</span></td>
+                <td class="mono">T = n/4 (4.0)</td>
+                <td class="mono">2 / 2</td>
+                <td class="mono highlight-val">3.80 [3.60, 4.00]</td>
+                <td class="mono">0.00</td>
+              </tr>
+              <tr>
+                <td><span class="pill">S₄ · S</span></td>
+                <td class="mono">log-T (mixed)</td>
+                <td class="mono">16 / 16</td>
+                <td class="mono highlight-val">2.00 [1.86, 2.42]</td>
+                <td class="mono">0.30</td>
+              </tr>
+              <tr>
+                <td><span class="pill">S₄ · M</span></td>
+                <td class="mono">log-T (mixed)</td>
+                <td class="mono">4 / 4</td>
+                <td class="mono highlight-val">1.88 [1.86, 1.88]</td>
+                <td class="mono">0.36</td>
+              </tr>
+              <tr>
+                <td><span class="pill">S₄ · L</span></td>
+                <td class="mono">log-T (mixed)</td>
+                <td class="mono">4 / 4</td>
+                <td class="mono highlight-val">2.66 [2.09, 3.33]</td>
+                <td class="mono">0.07</td>
+              </tr>
+              <tr>
+                <td><span class="pill a5">A₅ · S</span></td>
+                <td class="mono">T = n, horizon</td>
+                <td class="mono">5 / 16</td>
+                <td class="mono highlight-val">1.00 [0.86, 1.03]</td>
+                <td class="mono">n/a</td>
+              </tr>
+              <tr>
+                <td><span class="pill s5">S₅ · M</span></td>
+                <td class="mono">op-first, T = n</td>
+                <td class="mono">2 / 2</td>
+                <td class="mono highlight-val">1.00 [1.00, 1.00]</td>
+                <td class="mono">0.28</td>
+              </tr>
+              <tr>
+                <td><span class="pill z60">ℤ₆₀ · S</span></td>
+                <td class="mono">log-T (mixed)</td>
+                <td class="mono">8 / 8</td>
+                <td class="mono highlight-val">2.08 [1.82, 5.17]</td>
+                <td class="mono">n/a</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="viz-footer">
+          <span>
+            <span class="en" lang="en">Note: No rate from the three attempted T = 3n arms enters the archived fit; measurability and competence remain distinct.</span>
+            <span class="zh" lang="zh-CN">注：3 组 T = 3n 分支未进入归档回归；前沿可测性与完整序列精确匹配率分开报告。</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CAUSAL INTERVENTIONS -->
+  <section id="interventions" class="section wrap" aria-labelledby="interventions-heading">
+    <div class="section-header">
+      <p class="eyebrow">
+        <span class="en" lang="en">03 · Causal State-Replacement</span>
+        <span class="zh" lang="zh-CN">03 · 隐状态替换因果干预</span>
+      </p>
+      <h2 id="interventions-heading" class="section-title">
+        <span class="en" lang="en">Intervening on intermediate states traces a moving causal cone</span>
+        <span class="zh" lang="zh-CN">干预中间隐状态，刻画出随前沿移动的因果锥</span>
+      </h2>
+      <p class="section-lead">
+        <span class="en" lang="en">An informative readout alone does not prove which hidden states drive the final output. We replace a single intermediate state h⁽ᵗ⁾ᵢ with the corresponding state from a counterfactual sequence, continue the original recurrence, and measure total downstream damage across all later positions.</span>
+        <span class="zh" lang="zh-CN">仅有中间解码读出还不足以证明哪些隐状态真正驱动了最终答案。我们将单步单位置的隐状态 h⁽ᵗ⁾ᵢ 替换为另一输入样本的对应状态，继续运行原始循环，并统计所有下游位置的输出损伤总和。</span>
+      </p>
+    </div>
+
+    <div class="viz-card">
+      <div class="viz-toolbar">
+        <div class="viz-title-group">
+          <span class="viz-title">
+            <span class="en" lang="en">Downstream Output Damage Maps Under State Replacement</span>
+            <span class="zh" lang="zh-CN">隐状态替换实验的下游损伤热力图</span>
+          </span>
+          <span class="viz-subtitle">
+            <span class="en" lang="en">Total corrupted downstream positions ∑ Δⱼ (&gt; 0.05) when patching (loop t, position i)</span>
+            <span class="zh" lang="zh-CN">在 (循环步 t, 位置 i) 执行状态替换后，下游受损位置总量 ∑ Δⱼ (&gt; 0.05)</span>
+          </span>
+        </div>
+
+        <div class="seg-group" role="tablist" aria-label="Causal cone comparison pair">
+          <button type="button" class="seg-btn" role="tab" data-cone-pair="primary" aria-selected="true">
+            <span class="en" lang="en">S₄ (T=n/2) vs A₅ (T=n)</span>
+            <span class="zh" lang="zh-CN">S₄ (T=n/2) 对比 A₅ (T=n)</span>
+          </button>
+          <button type="button" class="seg-btn" role="tab" data-cone-pair="secondary" aria-selected="false">
+            <span class="en" lang="en">S₄ (log-T) vs S₅ (Op-first)</span>
+            <span class="zh" lang="zh-CN">S₄ (log-T) 对比 S₅ (算子优先)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="viz-stage">
+        <div class="cone-compare-grid">
+          <div class="cone-panel">
+            <div class="cone-panel-head">
+              <span id="cone-title-left" class="cone-panel-title">S₄ · T = n/2</span>
+              <span id="cone-speed-left" class="cone-panel-speed">v = 2.13</span>
+            </div>
+            <svg id="cone-svg-left" class="viz-svg" role="img" aria-label="Causal cone damage heatmap left panel"></svg>
+          </div>
+          <div class="cone-panel">
+            <div class="cone-panel-head">
+              <span id="cone-title-right" class="cone-panel-title">A₅ · T = n</span>
+              <span id="cone-speed-right" class="cone-panel-speed">v = 1.03</span>
+            </div>
+            <svg id="cone-svg-right" class="viz-svg" role="img" aria-label="Causal cone damage heatmap right panel"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="viz-footer">
+        <span id="cone-inspector" class="inspector-bar">
+          <span class="en" lang="en">Hover any patched (t, i) cell to inspect total downstream output damage</span>
+          <span class="zh" lang="zh-CN">悬停任意 (t, i) 干预格查看下游损伤总数</span>
+        </span>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch" style="background:#f7f4ed;border:1px solid #cfc7b6"></span>0</span>
+          <span class="legend-item"><span class="swatch" style="background:#eea686"></span><span class="en" lang="en">Local</span><span class="zh" lang="zh-CN">局部</span></span>
+          <span class="legend-item"><span class="swatch" style="background:#841814"></span><span class="en" lang="en">Peak frontier ridge</span><span class="zh" lang="zh-CN">前沿损伤脊</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MECHANISMS & CONTROLS (Native SVG Schematics) -->
+  <section id="mechanisms" class="section wrap" aria-labelledby="mech-heading">
+    <div class="section-header">
+      <p class="eyebrow">
+        <span class="en" lang="en">04 · Mechanisms &amp; Controls</span>
+        <span class="zh" lang="zh-CN">04 · 机制分解与控制实验</span>
+      </p>
+      <h2 id="mech-heading" class="section-title">
+        <span class="en" lang="en">Separating local operations, weight sharing, and post-training transfer</span>
+        <span class="zh" lang="zh-CN">拆解局部算子、权重共享程度与训练后预算迁移</span>
+      </h2>
+    </div>
+
+    <div class="mech-grid">
+      <!-- Card 1: Operator-first curriculum -->
+      <article class="mech-card">
+        <span class="mech-tag">
+          <span class="en" lang="en">Curriculum Control</span>
+          <span class="zh" lang="zh-CN">课程学习控制</span>
+        </span>
+        <h3>
+          <span class="en" lang="en">Learning an operation ≠ reusing it</span>
+          <span class="zh" lang="zh-CN">学会局部运算 ≠ 组织反复调用</span>
+        </h3>
+        <p>
+          <span class="en" lang="en">An operator-first curriculum concentrates early training on pair composition (n = 2) before extending to long chains. On S₅ (120 elements), this unlocks reliable in-range chains where free training stalls—while still separating local mastery from length extrapolation.</span>
+          <span class="zh" lang="zh-CN">算子优先课程先集中训练二元复合（n = 2），再扩展到长链。在 120 阶群 S₅ 上，该方法显著提升了训练长度内的收敛率，同时清晰区分了局部算子习得、长链组织与外推泛化。</span>
+        </p>
+        <div class="mech-svg-box">
+          <svg class="viz-svg" viewBox="0 0 300 94" role="img" aria-label="Operator-first curriculum diagram">
+            <rect x="4" y="12" width="122" height="70" rx="8" fill="#ebf0f6" stroke="#1d3557" stroke-width="1.2"/>
+            <text x="65" y="34" text-anchor="middle" fill="#1d3557" font-family="var(--mono)" font-size="9.5" font-weight="650">STAGE 1 · PAIR</text>
+            <text x="65" y="55" text-anchor="middle" fill="#14181f" font-family="var(--mono)" font-size="12">g₁ ∘ g₂</text>
+            <text x="65" y="72" text-anchor="middle" fill="#646c77" font-family="var(--mono)" font-size="9">S₅ local table</text>
+            <line x1="126" y1="47" x2="156" y2="47" stroke="#c83e2b" stroke-width="1.8"/>
+            <polygon points="156,43 164,47 156,51" fill="#c83e2b"/>
+            <rect x="166" y="12" width="130" height="70" rx="8" fill="#eaf5f3" stroke="#236f63" stroke-width="1.2"/>
+            <text x="231" y="34" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9.5" font-weight="650">STAGE 2 · CHAIN</text>
+            <text x="231" y="55" text-anchor="middle" fill="#14181f" font-family="var(--mono)" font-size="11.5">g₁ ∘ … ∘ gₙ</text>
+            <text x="231" y="72" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9">v = 1.00 (2/2)</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Card 2: Weight-sharing ladder -->
+      <article class="mech-card">
+        <span class="mech-tag">
+          <span class="en" lang="en">Architecture Ladder</span>
+          <span class="zh" lang="zh-CN">权重共享阶梯</span>
+        </span>
+        <h3>
+          <span class="en" lang="en">How much weight sharing helps?</span>
+          <span class="zh" lang="zh-CN">多少程度的权重共享最有效？</span>
+        </h3>
+        <p>
+          <span class="en" lang="en">Comparing only fully tied vs. untied transformers conflates parameter count and inductive bias. Across a weight-sharing ladder at fixed effective depth (both fixed width and parameter-matched), partial tying can outperform full tying depending on the resource constraint.</span>
+          <span class="zh" lang="zh-CN">仅对比全共享与全独立层会混淆参数量与归纳偏置。在固定有效深度的共享阶梯（固定宽度与等参数量两种设定）上，部分权重共享在特定约束下可优于完全共享。</span>
+        </p>
+        <div class="mech-svg-box">
+          <svg class="viz-svg" viewBox="0 0 300 94" role="img" aria-label="Weight-sharing ladder schematic">
+            <!-- Untied -->
+            <text x="44" y="18" text-anchor="middle" fill="#646c77" font-family="var(--mono)" font-size="9">UNTIED</text>
+            <rect x="16" y="26" width="56" height="12" rx="3" fill="#e6dfd3"/>
+            <rect x="16" y="42" width="56" height="12" rx="3" fill="#d3c8b6"/>
+            <rect x="16" y="58" width="56" height="12" rx="3" fill="#bfb29c"/>
+            <rect x="16" y="74" width="56" height="12" rx="3" fill="#a89981"/>
+            <!-- Partial -->
+            <text x="150" y="18" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9" font-weight="650">PARTIAL</text>
+            <rect x="122" y="26" width="56" height="12" rx="3" fill="#236f63"/>
+            <rect x="122" y="42" width="56" height="12" rx="3" fill="#236f63" opacity="0.72"/>
+            <rect x="122" y="58" width="56" height="12" rx="3" fill="#1d3557"/>
+            <rect x="122" y="74" width="56" height="12" rx="3" fill="#1d3557" opacity="0.72"/>
+            <!-- Full -->
+            <text x="256" y="18" text-anchor="middle" fill="#1d3557" font-family="var(--mono)" font-size="9" font-weight="650">FULL TIED</text>
+            <rect x="228" y="26" width="56" height="12" rx="3" fill="#1d3557"/>
+            <rect x="228" y="42" width="56" height="12" rx="3" fill="#1d3557"/>
+            <rect x="228" y="58" width="56" height="12" rx="3" fill="#1d3557"/>
+            <rect x="228" y="74" width="56" height="12" rx="3" fill="#1d3557"/>
+            <path d="M 288 32 C 296 32, 296 80, 288 80" fill="none" stroke="#c83e2b" stroke-width="1.5" stroke-dasharray="3 2"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Card 3: Budget transfer -->
+      <article class="mech-card">
+        <span class="mech-tag">
+          <span class="en" lang="en">Budget Transfer</span>
+          <span class="zh" lang="zh-CN">预算迁移控制</span>
+        </span>
+        <h3>
+          <span class="en" lang="en">Changing the budget after training</span>
+          <span class="zh" lang="zh-CN">训练后调整预算会重塑前沿速度</span>
+        </h3>
+        <p>
+          <span class="en" lang="en">Continued training under a tighter schedule accelerates an existing checkpoint’s measured frontier, yet the accelerated prefix can still fail to cover full sequences; relaxing the schedule slows the frontier while supporting solutions. Computational pace is plastic, not permanent.</span>
+          <span class="zh" lang="zh-CN">在已有模型上收紧循环预算继续训练，前沿速度会随之加快但未必能覆盖全序列；放宽预算则可放慢前沿同时保持求解。前沿速度是可塑的动力学属性，而非固化常量。</span>
+        </p>
+        <div class="mech-svg-box">
+          <svg class="viz-svg" viewBox="0 0 300 94" role="img" aria-label="Budget transfer schematic showing acceleration and deceleration">
+            <line x1="22" y1="76" x2="278" y2="76" stroke="#dfd9cc" stroke-width="1.2"/>
+            <line x1="22" y1="76" x2="22" y2="14" stroke="#dfd9cc" stroke-width="1.2"/>
+            <!-- Original v=1 -->
+            <line x1="22" y1="76" x2="172" y2="28" stroke="#646c77" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <!-- Tightened -> faster -->
+            <line x1="22" y1="76" x2="112" y2="16" stroke="#c83e2b" stroke-width="2.2"/>
+            <text x="118" y="22" fill="#c83e2b" font-family="var(--mono)" font-size="9.5" font-weight="650">tighten → v ↑</text>
+            <!-- Relaxed -> slower -->
+            <line x1="22" y1="76" x2="262" y2="46" stroke="#1d3557" stroke-width="2.2"/>
+            <text x="200" y="66" fill="#1d3557" font-family="var(--mono)" font-size="9.5" font-weight="650">relax → v ↓</text>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TEST-TIME OVERTHINKING & HALTING -->
+  <section id="halting" class="section wrap" aria-labelledby="halting-heading">
+    <div class="section-header">
+      <p class="eyebrow">
+        <span class="en" lang="en">05 · Test-Time Compute Allocation</span>
+        <span class="zh" lang="zh-CN">05 · 测试时计算分配与过思考</span>
+      </p>
+      <h2 id="halting-heading" class="section-title">
+        <span class="en" lang="en">Another loop can help, and another loop can hurt</span>
+        <span class="zh" lang="zh-CN">多算一步可以补齐前沿，也可能破坏已解答案</span>
+      </h2>
+      <p class="section-lead">
+        <span class="en" lang="en">Extra test-time loops are not an unconditional benefit. Before the frontier reaches the end of the sequence, another update resolves late positions; after completion, continued iteration can corrupt previously solved tokens. Measuring a model’s frontier speed v̂ yields a simple sequence-level halting rule T* = ⌈n / v̂⌉ + s.</span>
+        <span class="zh" lang="zh-CN">更多的测试时循环并非无条件有益。在前沿抵达序列末端之前，额外循环能不断补齐靠后位置；而在求解完成后继续迭代，反而可能引起“过思考”退化。由模型实测前沿速度 v̂ 即可给出简洁的序列级停机规则 T* = ⌈n / v̂⌉ + s。</span>
+      </p>
+      <div class="equation-box" style="max-width:520px;">
+        <span>T* = ⌈n / v̂⌉ + s</span>
+        <span class="eq-note">
+          <span class="en" lang="en">frontier-speed loop allocation with slack s = 2</span>
+          <span class="zh" lang="zh-CN">基于前沿速度的测试时循环分配（余量 s = 2）</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="viz-card">
+      <div class="viz-toolbar">
+        <div class="seg-group" role="tablist" aria-label="Halting visualization view">
+          <button type="button" class="seg-btn" role="tab" data-halt-tab="overthink" aria-selected="true">
+            <span class="en" lang="en">Overthinking Curves (T = 4…48)</span>
+            <span class="zh" lang="zh-CN">过思考曲线 (T = 4…48)</span>
+          </button>
+          <button type="button" class="seg-btn" role="tab" data-halt-tab="rule" aria-selected="false">
+            <span class="en" lang="en">Frontier Rule vs. Oracle</span>
+            <span class="zh" lang="zh-CN">前沿规则 vs. 搜索上界</span>
+          </button>
+        </div>
+
+        <div id="overthink-len-controls" class="seg-group" role="group" aria-label="Sequence length for overthinking">
+          <button type="button" class="seg-btn" data-overthink-len="n16" aria-pressed="false">n = 16</button>
+          <button type="button" class="seg-btn" data-overthink-len="n32" aria-pressed="true">n = 32</button>
+          <button type="button" class="seg-btn" data-overthink-len="n64" aria-pressed="false">n = 64</button>
+        </div>
+
+        <div id="halting-len-controls" class="seg-group" role="group" aria-label="Sequence length for halting rule" style="display:none;">
+          <button type="button" class="seg-btn" data-halt-len="48" aria-pressed="false">n = 48</button>
+          <button type="button" class="seg-btn" data-halt-len="64" aria-pressed="true">n = 64</button>
+          <button type="button" class="seg-btn" data-halt-len="96" aria-pressed="false">n = 96</button>
+        </div>
+      </div>
+
+      <div class="viz-stage">
+        <svg id="halting-svg" class="viz-svg" role="img" aria-label="Interactive test-time accuracy and frontier-speed halting rule comparison"></svg>
+      </div>
+
+      <div class="viz-footer">
+        <span id="halting-inspector" class="inspector-bar">
+          <span class="en" lang="en">Hover any point or bar to inspect exact loop count T and per-token accuracy</span>
+          <span class="zh" lang="zh-CN">悬停任意曲线点或柱条，查看精确循环步数 T 与准确率</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITATION -->
+  <section id="bibtex" class="section wrap" aria-labelledby="citation-heading">
+    <div class="section-header" style="margin-bottom:20px;">
+      <p class="eyebrow">
+        <span class="en" lang="en">Reference</span>
+        <span class="zh" lang="zh-CN">论文引用</span>
+      </p>
+      <h2 id="citation-heading" class="section-title">
+        <span class="en" lang="en">Citation</span>
+        <span class="zh" lang="zh-CN">引用格式</span>
+      </h2>
+    </div>
+
+    <div class="bibtex-card">
+      <div class="bibtex-bar">
+        <span>BibTeX · arXiv:2607.20594</span>
+        <button type="button" id="copy-bibtex-btn" class="copy-btn">
+          <span class="en" lang="en">Copy BibTeX</span>
+          <span class="zh" lang="zh-CN">复制 BibTeX</span>
+        </button>
+      </div>
+      <pre id="bibtex-code" class="bibtex-pre">@misc{zhang2026recurrentcircuits,
+  title         = {When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers},
+  author        = {Zhang, Tong and Hu, Junhao and Peng, Yun and Xie, Tao},
+  year          = {2026},
+  eprint        = {2607.20594},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2607.20594}
 }</pre>
-</section>
-
-<footer class="wrap">
-  Contact: tongzhang25@m.fudan.edu.cn · taoxie@pku.edu.cn (corresponding)<br>
-  © 2026 · <a href="https://stonezhang.com">stonezhang.com</a>
-</footer>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>
+      <span class="en" lang="en">When Does Recurrence Become an Algorithm? · Tong Zhang et al., 2026</span>
+      <span class="zh" lang="zh-CN">循环何时成为算法？· 张桐等，2026</span>
+    </span>
+    <div class="footer-links">
+      <a href="https://stonezhang.com/">
+        <span class="en" lang="en">Tong Zhang</span>
+        <span class="zh" lang="zh-CN">张桐主页</span>
+      </a>
+      <a href="https://arxiv.org/abs/2607.20594" target="_blank" rel="noopener">arXiv</a>
+      <a href="https://github.com/tongmd/recurrent-circuits" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://huggingface.co/StoneZhang/recurrent-convergence-selection" target="_blank" rel="noopener">Hugging Face</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
