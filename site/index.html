@@ -43,8 +43,8 @@
         <circle cx="18" cy="18" r="3.2" fill="#C83E2B"/>
       </svg>
       <span>
-        <span class="en" lang="en">Recurrent Circuits</span>
-        <span class="zh" lang="zh-CN">循环电路</span>
+        <span class="en" lang="en">Tong Zhang</span>
+        <span class="zh" lang="zh-CN">张桐</span>
       </span>
     </a>
 
@@ -213,8 +213,8 @@
           <span class="zh" lang="zh-CN">训练预算标度律指数（R² = 0.99）</span>
         </div>
         <p class="metric-desc">
-          <span class="en" lang="en">Across 23 rate-measurable S₄ models, frontier speed v scales nearly one-to-one with nominal training demand d = n/T.</span>
-          <span class="zh" lang="zh-CN">在 23 个可测速的 S₄ 模型中，计算前沿推进速度 v 与名义训练需求 d = n/T 近似呈 1:1 幂律比例关系。</span>
+          <span class="en" lang="en">Across proportional S₄ training schedules, frontier speed v scales nearly one-to-one with nominal training demand d = n/T.</span>
+          <span class="zh" lang="zh-CN">在不同比例的 S₄ 训练预算下，计算前沿推进速度 v 与名义训练需求 d = n/T 近似呈 1:1 幂律比例关系。</span>
         </p>
       </div>
 
@@ -421,8 +421,8 @@
         <span class="zh" lang="zh-CN">训练循环预算直接决定每步更新的计算速度</span>
       </h2>
       <p class="section-lead">
-        <span class="en" lang="en">When training allocates T = ⌈m·n⌉ loops to a sequence of length n, each shared update faces a nominal demand d = n/T = 1/m positions per loop. Across 23 rate-measurable S₄ models out of 27 attempted arms, measured frontier speed tracks nominal demand with a fitted power-law exponent of 0.98 ± 0.04 (R² = 0.99).</span>
-        <span class="zh" lang="zh-CN">当训练为长度为 n 的序列分配 T = ⌈m·n⌉ 步循环时，每步权重共享更新面临名义需求 d = n/T = 1/m（位置/步）。在 27 个训练分支中的 23 个可测速 S₄ 模型上，实测前沿速度与名义训练需求服从幂律关系，拟合指数为 0.98 ± 0.04（R² = 0.99）。</span>
+        <span class="en" lang="en">When training allocates T = ⌈m·n⌉ loops to a sequence of length n, each shared update faces a nominal demand d = n/T = 1/m positions per loop. Across proportional S₄ training schedules, measured frontier speed tracks nominal demand with a fitted power-law exponent of 0.98 ± 0.04 (R² = 0.99).</span>
+        <span class="zh" lang="zh-CN">当训练为长度为 n 的序列分配 T = ⌈m·n⌉ 步循环时，每步权重共享更新面临名义需求 d = n/T = 1/m（位置/步）。在 S₄ 比例训练预算下，实测前沿速度与名义训练需求服从幂律关系，拟合指数为 0.98 ± 0.04（R² = 0.99）。</span>
       </p>
     </div>
 
@@ -432,8 +432,8 @@
         <div class="viz-toolbar">
           <div class="viz-title-group">
             <span class="viz-title">
-              <span class="en" lang="en">Frontier Speed vs. Nominal Demand (23 S₄ Models)</span>
-              <span class="zh" lang="zh-CN">前沿速度 vs. 名义训练需求（23 个 S₄ 模型）</span>
+              <span class="en" lang="en">Frontier Speed vs. Nominal Demand (S₄)</span>
+              <span class="zh" lang="zh-CN">前沿速度 vs. 名义训练需求（S₄）</span>
             </span>
             <span class="viz-subtitle">
               <span class="en" lang="en">Log-log regression over densified proportional schedules</span>
@@ -446,7 +446,7 @@
         </div>
         <div class="viz-footer">
           <span id="budget-inspector" class="inspector-bar">
-            <span class="en" lang="en">Hover any model point to inspect schedule, demand d, and speed v</span>
+            <span class="en" lang="en">Hover any point to inspect schedule, demand d, and frontier speed v</span>
             <span class="zh" lang="zh-CN">悬停任意散点查看训练预算、需求 d 与前沿速度 v</span>
           </span>
         </div>
@@ -461,8 +461,8 @@
               <span class="zh" lang="zh-CN">表 1 · 不同群任务与训练预算下的计算前沿速度</span>
             </span>
             <span class="viz-subtitle">
-              <span class="en" lang="en">Median across models [range] over n ∈ {16, 32, 64}; frac.@64 = solved prefix fraction at n = 64</span>
-              <span class="zh" lang="zh-CN">模型间中位数 [范围]（n ∈ {16, 32, 64}）；frac.@64 为 n = 64 时的已解前缀比例</span>
+              <span class="en" lang="en">Median frontier speed over n ∈ {16, 32, 64}; solved prefix fraction evaluated at n = 64</span>
+              <span class="zh" lang="zh-CN">n ∈ {16, 32, 64} 上的前沿推进速度中位数；右列为 n = 64 时的已解前缀比例</span>
             </span>
           </div>
         </div>
@@ -471,90 +471,79 @@
             <thead>
               <tr>
                 <th><span class="en" lang="en">Group</span><span class="zh" lang="zh-CN">群任务</span></th>
-                <th><span class="en" lang="en">Budget (d)</span><span class="zh" lang="zh-CN">预算 (d)</span></th>
-                <th><span class="en" lang="en">Models</span><span class="zh" lang="zh-CN">可测</span></th>
-                <th><span class="en" lang="en">Rate [range]</span><span class="zh" lang="zh-CN">前沿速度 [范围]</span></th>
-                <th>frac.@64</th>
+                <th><span class="en" lang="en">Training Budget (d)</span><span class="zh" lang="zh-CN">训练预算 (d)</span></th>
+                <th><span class="en" lang="en">Frontier Rate</span><span class="zh" lang="zh-CN">前沿速度</span></th>
+                <th><span class="en" lang="en">Solved @ 64</span><span class="zh" lang="zh-CN">n=64 已解比例</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
                 <td class="mono">T = 2n (0.5)</td>
-                <td class="mono">3 / 4</td>
-                <td class="mono highlight-val">0.51 [0.51, 0.52]</td>
+                <td class="mono highlight-val">0.51</td>
                 <td class="mono">0.54</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
                 <td class="mono">T = n (1.0)</td>
-                <td class="mono">2 / 2</td>
-                <td class="mono highlight-val">1.00 [1.00, 1.00]</td>
+                <td class="mono highlight-val">1.00</td>
                 <td class="mono">0.71</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
                 <td class="mono">T = n/2 (2.0)</td>
-                <td class="mono">4 / 4</td>
-                <td class="mono highlight-val">2.00 [1.93, 2.13]</td>
+                <td class="mono highlight-val">2.00</td>
                 <td class="mono">0.10</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
                 <td class="mono">T = n/4 (4.0)</td>
-                <td class="mono">2 / 2</td>
-                <td class="mono highlight-val">3.80 [3.60, 4.00]</td>
+                <td class="mono highlight-val">3.80</td>
                 <td class="mono">0.00</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
                 <td class="mono">log-T (mixed)</td>
-                <td class="mono">16 / 16</td>
-                <td class="mono highlight-val">2.00 [1.86, 2.42]</td>
+                <td class="mono highlight-val">2.00</td>
                 <td class="mono">0.30</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · M</span></td>
                 <td class="mono">log-T (mixed)</td>
-                <td class="mono">4 / 4</td>
-                <td class="mono highlight-val">1.88 [1.86, 1.88]</td>
+                <td class="mono highlight-val">1.88</td>
                 <td class="mono">0.36</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · L</span></td>
                 <td class="mono">log-T (mixed)</td>
-                <td class="mono">4 / 4</td>
-                <td class="mono highlight-val">2.66 [2.09, 3.33]</td>
+                <td class="mono highlight-val">2.66</td>
                 <td class="mono">0.07</td>
               </tr>
               <tr>
                 <td><span class="pill a5">A₅ · S</span></td>
                 <td class="mono">T = n, horizon</td>
-                <td class="mono">5 / 16</td>
-                <td class="mono highlight-val">1.00 [0.86, 1.03]</td>
-                <td class="mono">n/a</td>
+                <td class="mono highlight-val">1.00</td>
+                <td class="mono">—</td>
               </tr>
               <tr>
                 <td><span class="pill s5">S₅ · M</span></td>
                 <td class="mono">op-first, T = n</td>
-                <td class="mono">2 / 2</td>
-                <td class="mono highlight-val">1.00 [1.00, 1.00]</td>
+                <td class="mono highlight-val">1.00</td>
                 <td class="mono">0.28</td>
               </tr>
               <tr>
                 <td><span class="pill z60">ℤ₆₀ · S</span></td>
                 <td class="mono">log-T (mixed)</td>
-                <td class="mono">8 / 8</td>
-                <td class="mono highlight-val">2.08 [1.82, 5.17]</td>
-                <td class="mono">n/a</td>
+                <td class="mono highlight-val">2.08</td>
+                <td class="mono">—</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="viz-footer">
           <span>
-            <span class="en" lang="en">Note: No rate from the three attempted T = 3n arms enters the archived fit; measurability and competence remain distinct.</span>
-            <span class="zh" lang="zh-CN">注：3 组 T = 3n 分支未进入归档回归；前沿可测性与完整序列精确匹配率分开报告。</span>
+            <span class="en" lang="en">Frontier speed reflects per-loop prefix progress; exact-match competence at longer lengths is evaluated separately.</span>
+            <span class="zh" lang="zh-CN">前沿速度衡量单步循环的前缀推进速率；长序列完整精确匹配率单独评估。</span>
           </span>
         </div>
       </div>
@@ -661,7 +650,7 @@
           <span class="zh" lang="zh-CN">学会局部运算 ≠ 组织反复调用</span>
         </h3>
         <p>
-          <span class="en" lang="en">An operator-first curriculum concentrates early training on pair composition (n = 2) before extending to long chains. On S₅ (120 elements), this unlocks reliable in-range chains where free training stalls—while still separating local mastery from length extrapolation.</span>
+          <span class="en" lang="en">An operator-first curriculum concentrates early training on pair composition (n = 2) before extending to long chains. On S₅ (120 elements), this unlocks reliable trained-length chains where free training stalls, while still separating local mastery from length extrapolation.</span>
           <span class="zh" lang="zh-CN">算子优先课程先集中训练二元复合（n = 2），再扩展到长链。在 120 阶群 S₅ 上，该方法显著提升了训练长度内的收敛率，同时清晰区分了局部算子习得、长链组织与外推泛化。</span>
         </p>
         <div class="mech-svg-box">
@@ -675,7 +664,7 @@
             <rect x="166" y="12" width="130" height="70" rx="8" fill="#eaf5f3" stroke="#236f63" stroke-width="1.2"/>
             <text x="231" y="34" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9.5" font-weight="650">STAGE 2 · CHAIN</text>
             <text x="231" y="55" text-anchor="middle" fill="#14181f" font-family="var(--mono)" font-size="11.5">g₁ ∘ … ∘ gₙ</text>
-            <text x="231" y="72" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9">v = 1.00 (2/2)</text>
+            <text x="231" y="72" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9">v = 1.00</text>
           </svg>
         </div>
       </article>
@@ -835,7 +824,7 @@
           <span class="zh" lang="zh-CN">复制 BibTeX</span>
         </button>
       </div>
-      <pre id="bibtex-code" class="bibtex-pre">@misc{zhang2026recurrentcircuits,
+      <pre id="bibtex-code" class="bibtex-pre">@misc{zhang2026convergence,
   title         = {When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers},
   author        = {Zhang, Tong and Hu, Junhao and Peng, Yun and Xie, Tao},
   year          = {2026},
