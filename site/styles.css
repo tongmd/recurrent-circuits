@@ -578,7 +578,8 @@ html[data-lang="zh"] .hero-title {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--ink);
-  min-width: 78px;
+  min-width: 108px;
+  white-space: nowrap;
   text-align: right;
 }
 

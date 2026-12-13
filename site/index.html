@@ -171,8 +171,8 @@
       <div class="hero-diagram-card">
         <div class="card-topbar">
           <span>
-            <span class="en" lang="en">Live Frontier Trajectory · S₄ &amp; A₅ (n = 32)</span>
-            <span class="zh" lang="zh-CN">实测计算前沿轨迹 · S₄ 与 A₅ (n = 32)</span>
+            <span class="en" lang="en">Computation Frontier · S₄ &amp; A₅</span>
+            <span class="zh" lang="zh-CN">实测计算前沿 · S₄ 与 A₅</span>
           </span>
           <span class="live-badge">
             <span class="live-dot" aria-hidden="true"></span>
@@ -198,7 +198,7 @@
               <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1.2v7.6L8.8 5z" fill="currentColor"/></svg>
             </button>
             <input id="hero-loop-slider" class="loop-slider" type="range" min="0" max="21" value="8" aria-label="Loop step">
-            <span id="hero-loop-readout" class="loop-readout">t=8 · f=16/32</span>
+            <span id="hero-loop-readout" class="loop-readout">Step 8 · 18/32</span>
           </div>
         </div>
       </div>
@@ -209,36 +209,39 @@
       <div class="metric-card">
         <div class="metric-value">0.98 ± 0.04</div>
         <div class="metric-label">
-          <span class="en" lang="en">Budget-Law Scaling Exponent (R² = 0.99)</span>
-          <span class="zh" lang="zh-CN">训练预算标度律指数（R² = 0.99）</span>
+          <span class="en" lang="en">Budget-Law Scaling Exponent</span>
+          <span class="zh" lang="zh-CN">训练预算标度律指数</span>
         </div>
         <p class="metric-desc">
-          <span class="en" lang="en">Across proportional S₄ training schedules, frontier speed v scales nearly one-to-one with nominal training demand d = n/T.</span>
-          <span class="zh" lang="zh-CN">在不同比例的 S₄ 训练预算下，计算前沿推进速度 v 与名义训练需求 d = n/T 近似呈 1:1 幂律比例关系。</span>
+          <span class="en" lang="en">Under proportional S₄ training budgets, frontier speed scales nearly one-to-one with the positions required per loop.</span>
+          <span class="zh" lang="zh-CN">在 S₄ 比例训练预算下，计算前沿的推进速度与每步需要推进的位置数近似呈 1:1 比例。</span>
         </p>
       </div>
 
       <div class="metric-card">
-        <div class="metric-value accent">v · t ≈ i</div>
+        <div class="metric-value accent">
+          <span class="en" lang="en">Moving Cones</span>
+          <span class="zh" lang="zh-CN">移动因果锥</span>
+        </div>
         <div class="metric-label">
-          <span class="en" lang="en">Frontier-Aligned Causal Cones</span>
-          <span class="zh" lang="zh-CN">与前沿对齐的因果锥</span>
+          <span class="en" lang="en">Frontier-Aligned Causal Dependence</span>
+          <span class="zh" lang="zh-CN">与前沿对齐的因果依赖</span>
         </div>
         <p class="metric-desc">
-          <span class="en" lang="en">State replacement causes peak downstream damage (up to 30.7 positions) along the exact diagonal boundary tracked by the frontier.</span>
-          <span class="zh" lang="zh-CN">隐状态替换实验表明，下游损伤峰值（最高影响 30.7 个位置）精确沿着计算前沿的对角线边界传播。</span>
+          <span class="en" lang="en">Replacing an intermediate state disrupts downstream predictions along the exact boundary where the frontier advances.</span>
+          <span class="zh" lang="zh-CN">替换中间隐状态所引发的下游损伤，精确集中在计算前沿正在推进的边界上。</span>
         </p>
       </div>
 
       <div class="metric-card">
-        <div class="metric-value">98.4% @ T/2</div>
+        <div class="metric-value">98.4%</div>
         <div class="metric-label">
-          <span class="en" lang="en">Frontier-Speed Test-Time Halting</span>
-          <span class="zh" lang="zh-CN">基于前沿速度的测试时停机规则</span>
+          <span class="en" lang="en">At Half the Test-Time Loops</span>
+          <span class="zh" lang="zh-CN">仅用一半循环即达峰值</span>
         </div>
         <p class="metric-desc">
-          <span class="en" lang="en">Allocating T* = ⌈n/v̂⌉ + s avoids post-completion overthinking: matching oracle accuracy on S₄ (n=64) in half the loops.</span>
-          <span class="zh" lang="zh-CN">按 T* = ⌈n/v̂⌉ + s 分配测试循环可避开过思考退化：在 S₄ (n=64) 上用一半步数达到接近搜索上界的 98.4% 准确率。</span>
+          <span class="en" lang="en">Stopping once the frontier reaches the end of the sequence avoids overthinking and matches oracle accuracy at length 64.</span>
+          <span class="zh" lang="zh-CN">在前沿抵达序列末端后及时停止可避免过思考退化，在长度 64 的 S₄ 上仅用一半步数即可接近最优准确率。</span>
         </p>
       </div>
     </div>
@@ -368,8 +371,8 @@
       <div class="viz-toolbar">
         <div class="viz-title-group">
           <span class="viz-title">
-            <span class="en" lang="en">Interactive Loop-by-Position Accuracy Heatmaps (n = 32)</span>
-            <span class="zh" lang="zh-CN">交互式循环步 × 序列位置准确率热力图（n = 32）</span>
+            <span class="en" lang="en">Interactive Loop-by-Position Accuracy Heatmaps</span>
+            <span class="zh" lang="zh-CN">交互式循环步 × 序列位置准确率热力图</span>
           </span>
           <span class="viz-subtitle">
             <span class="en" lang="en">Hover any cell to inspect real batch accuracy and contiguous solved-prefix frontier</span>
@@ -421,8 +424,8 @@
         <span class="zh" lang="zh-CN">训练循环预算直接决定每步更新的计算速度</span>
       </h2>
       <p class="section-lead">
-        <span class="en" lang="en">When training allocates T = ⌈m·n⌉ loops to a sequence of length n, each shared update faces a nominal demand d = n/T = 1/m positions per loop. Across proportional S₄ training schedules, measured frontier speed tracks nominal demand with a fitted power-law exponent of 0.98 ± 0.04 (R² = 0.99).</span>
-        <span class="zh" lang="zh-CN">当训练为长度为 n 的序列分配 T = ⌈m·n⌉ 步循环时，每步权重共享更新面临名义需求 d = n/T = 1/m（位置/步）。在 S₄ 比例训练预算下，实测前沿速度与名义训练需求服从幂律关系，拟合指数为 0.98 ± 0.04（R² = 0.99）。</span>
+        <span class="en" lang="en">Giving a model fewer loops per sequence forces each shared update to resolve more positions per step. Across proportional S₄ training schedules, measured frontier speed closely tracks this per-loop demand, following a near-unit power law (exponent 0.98 ± 0.04).</span>
+        <span class="zh" lang="zh-CN">给每条序列分配更少的循环步数，就会迫使每一步共享更新推进更多位置。在 S₄ 比例训练预算下，实测计算前沿速度紧随每步需求变化，呈现近似 1:1 的幂律关系（拟合指数 0.98 ± 0.04）。</span>
       </p>
     </div>
 
@@ -446,8 +449,8 @@
         </div>
         <div class="viz-footer">
           <span id="budget-inspector" class="inspector-bar">
-            <span class="en" lang="en">Hover any point to inspect schedule, demand d, and frontier speed v</span>
-            <span class="zh" lang="zh-CN">悬停任意散点查看训练预算、需求 d 与前沿速度 v</span>
+            <span class="en" lang="en">Hover any point to inspect training schedule and frontier speed</span>
+            <span class="zh" lang="zh-CN">悬停任意散点查看训练预算与实测前沿速度</span>
           </span>
         </div>
       </div>
@@ -461,8 +464,8 @@
               <span class="zh" lang="zh-CN">表 1 · 不同群任务与训练预算下的计算前沿速度</span>
             </span>
             <span class="viz-subtitle">
-              <span class="en" lang="en">Median frontier speed over n ∈ {16, 32, 64}; solved prefix fraction evaluated at n = 64</span>
-              <span class="zh" lang="zh-CN">n ∈ {16, 32, 64} 上的前沿推进速度中位数；右列为 n = 64 时的已解前缀比例</span>
+              <span class="en" lang="en">Median frontier speed across lengths 16, 32, 64; rightmost column shows solved prefix fraction at length 64</span>
+              <span class="zh" lang="zh-CN">长度 16、32、64 上的前沿推进速度中位数；右列为长度 64 时的已解前缀比例</span>
             </span>
           </div>
         </div>
@@ -471,57 +474,57 @@
             <thead>
               <tr>
                 <th><span class="en" lang="en">Group</span><span class="zh" lang="zh-CN">群任务</span></th>
-                <th><span class="en" lang="en">Training Budget (d)</span><span class="zh" lang="zh-CN">训练预算 (d)</span></th>
-                <th><span class="en" lang="en">Frontier Rate</span><span class="zh" lang="zh-CN">前沿速度</span></th>
-                <th><span class="en" lang="en">Solved @ 64</span><span class="zh" lang="zh-CN">n=64 已解比例</span></th>
+                <th><span class="en" lang="en">Training Budget</span><span class="zh" lang="zh-CN">训练预算</span></th>
+                <th><span class="en" lang="en">Frontier Speed</span><span class="zh" lang="zh-CN">前沿速度</span></th>
+                <th><span class="en" lang="en">Solved Prefix (64)</span><span class="zh" lang="zh-CN">长度 64 已解比例</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
-                <td class="mono">T = 2n (0.5)</td>
+                <td class="mono">T = 2n</td>
                 <td class="mono highlight-val">0.51</td>
                 <td class="mono">0.54</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
-                <td class="mono">T = n (1.0)</td>
+                <td class="mono">T = n</td>
                 <td class="mono highlight-val">1.00</td>
                 <td class="mono">0.71</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
-                <td class="mono">T = n/2 (2.0)</td>
+                <td class="mono">T = n/2</td>
                 <td class="mono highlight-val">2.00</td>
                 <td class="mono">0.10</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
-                <td class="mono">T = n/4 (4.0)</td>
+                <td class="mono">T = n/4</td>
                 <td class="mono highlight-val">3.80</td>
                 <td class="mono">0.00</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · S</span></td>
-                <td class="mono">log-T (mixed)</td>
+                <td class="mono">log-T</td>
                 <td class="mono highlight-val">2.00</td>
                 <td class="mono">0.30</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · M</span></td>
-                <td class="mono">log-T (mixed)</td>
+                <td class="mono">log-T</td>
                 <td class="mono highlight-val">1.88</td>
                 <td class="mono">0.36</td>
               </tr>
               <tr>
                 <td><span class="pill">S₄ · L</span></td>
-                <td class="mono">log-T (mixed)</td>
+                <td class="mono">log-T</td>
                 <td class="mono highlight-val">2.66</td>
                 <td class="mono">0.07</td>
               </tr>
               <tr>
                 <td><span class="pill a5">A₅ · S</span></td>
-                <td class="mono">T = n, horizon</td>
+                <td class="mono">T = n</td>
                 <td class="mono highlight-val">1.00</td>
                 <td class="mono">—</td>
               </tr>
@@ -533,7 +536,7 @@
               </tr>
               <tr>
                 <td><span class="pill z60">ℤ₆₀ · S</span></td>
-                <td class="mono">log-T (mixed)</td>
+                <td class="mono">log-T</td>
                 <td class="mono highlight-val">2.08</td>
                 <td class="mono">—</td>
               </tr>
@@ -575,8 +578,8 @@
             <span class="zh" lang="zh-CN">隐状态替换实验的下游损伤热力图</span>
           </span>
           <span class="viz-subtitle">
-            <span class="en" lang="en">Total corrupted downstream positions ∑ Δⱼ (&gt; 0.05) when patching (loop t, position i)</span>
-            <span class="zh" lang="zh-CN">在 (循环步 t, 位置 i) 执行状态替换后，下游受损位置总量 ∑ Δⱼ (&gt; 0.05)</span>
+            <span class="en" lang="en">Total downstream positions disrupted after patching an intermediate hidden state</span>
+            <span class="zh" lang="zh-CN">替换单个中间隐状态后，下游受到影响的累计位置数</span>
           </span>
         </div>
 
@@ -650,8 +653,8 @@
           <span class="zh" lang="zh-CN">学会局部运算 ≠ 组织反复调用</span>
         </h3>
         <p>
-          <span class="en" lang="en">An operator-first curriculum concentrates early training on pair composition (n = 2) before extending to long chains. On S₅ (120 elements), this unlocks reliable trained-length chains where free training stalls, while still separating local mastery from length extrapolation.</span>
-          <span class="zh" lang="zh-CN">算子优先课程先集中训练二元复合（n = 2），再扩展到长链。在 120 阶群 S₅ 上，该方法显著提升了训练长度内的收敛率，同时清晰区分了局部算子习得、长链组织与外推泛化。</span>
+          <span class="en" lang="en">An operator-first curriculum concentrates early training on pair composition before extending to long chains. On S₅ (120 elements), this unlocks reliable trained-length chains where free training stalls, while still separating local mastery from length extrapolation.</span>
+          <span class="zh" lang="zh-CN">算子优先课程先集中训练二元复合，再扩展到长链。在 120 阶群 S₅ 上，该方法显著提升了训练长度内的收敛率，同时清晰区分了局部算子习得、长链组织与外推泛化。</span>
         </p>
         <div class="mech-svg-box">
           <svg class="viz-svg" viewBox="0 0 300 94" role="img" aria-label="Operator-first curriculum diagram">
@@ -758,8 +761,8 @@
       <div class="equation-box" style="max-width:520px;">
         <span>T* = ⌈n / v̂⌉ + s</span>
         <span class="eq-note">
-          <span class="en" lang="en">frontier-speed loop allocation with slack s = 2</span>
-          <span class="zh" lang="zh-CN">基于前沿速度的测试时循环分配（余量 s = 2）</span>
+          <span class="en" lang="en">Estimated loops to traverse the sequence, plus small slack</span>
+          <span class="zh" lang="zh-CN">按前沿推进速度估算走完全序列所需步数并保留少量余量</span>
         </span>
       </div>
     </div>
@@ -768,25 +771,25 @@
       <div class="viz-toolbar">
         <div class="seg-group" role="tablist" aria-label="Halting visualization view">
           <button type="button" class="seg-btn" role="tab" data-halt-tab="overthink" aria-selected="true">
-            <span class="en" lang="en">Overthinking Curves (T = 4…48)</span>
-            <span class="zh" lang="zh-CN">过思考曲线 (T = 4…48)</span>
+            <span class="en" lang="en">Overthinking Curves</span>
+            <span class="zh" lang="zh-CN">过思考曲线</span>
           </button>
           <button type="button" class="seg-btn" role="tab" data-halt-tab="rule" aria-selected="false">
-            <span class="en" lang="en">Frontier Rule vs. Oracle</span>
-            <span class="zh" lang="zh-CN">前沿规则 vs. 搜索上界</span>
+            <span class="en" lang="en">Frontier Stopping vs. Oracle</span>
+            <span class="zh" lang="zh-CN">前沿停机 vs. 最优搜索</span>
           </button>
         </div>
 
         <div id="overthink-len-controls" class="seg-group" role="group" aria-label="Sequence length for overthinking">
-          <button type="button" class="seg-btn" data-overthink-len="n16" aria-pressed="false">n = 16</button>
-          <button type="button" class="seg-btn" data-overthink-len="n32" aria-pressed="true">n = 32</button>
-          <button type="button" class="seg-btn" data-overthink-len="n64" aria-pressed="false">n = 64</button>
+          <button type="button" class="seg-btn" data-overthink-len="n16" aria-pressed="false"><span class="en">Len 16</span><span class="zh">长度 16</span></button>
+          <button type="button" class="seg-btn" data-overthink-len="n32" aria-pressed="true"><span class="en">Len 32</span><span class="zh">长度 32</span></button>
+          <button type="button" class="seg-btn" data-overthink-len="n64" aria-pressed="false"><span class="en">Len 64</span><span class="zh">长度 64</span></button>
         </div>
 
         <div id="halting-len-controls" class="seg-group" role="group" aria-label="Sequence length for halting rule" style="display:none;">
-          <button type="button" class="seg-btn" data-halt-len="48" aria-pressed="false">n = 48</button>
-          <button type="button" class="seg-btn" data-halt-len="64" aria-pressed="true">n = 64</button>
-          <button type="button" class="seg-btn" data-halt-len="96" aria-pressed="false">n = 96</button>
+          <button type="button" class="seg-btn" data-halt-len="48" aria-pressed="false"><span class="en">Len 48</span><span class="zh">长度 48</span></button>
+          <button type="button" class="seg-btn" data-halt-len="64" aria-pressed="true"><span class="en">Len 64</span><span class="zh">长度 64</span></button>
+          <button type="button" class="seg-btn" data-halt-len="96" aria-pressed="false"><span class="en">Len 96</span><span class="zh">长度 96</span></button>
         </div>
       </div>
 

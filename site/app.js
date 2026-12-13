@@ -109,7 +109,7 @@
     }
     const readout = document.getElementById("hero-loop-readout");
     if (readout) {
-      readout.textContent = `t=${tIdx} · f=${front}/32`;
+      readout.textContent = tr(`Step ${tIdx} · ${front}/32`, `第 ${tIdx} 步 · ${front}/32`);
     }
 
     const W = 540;
@@ -140,7 +140,7 @@
     );
     svg.appendChild(el("text", { x: 267, y: 37, "text-anchor": "middle", fill: "#1d3557", "font-family": "var(--mono)", "font-size": 9.5, "font-weight": 600 }, tr("WEIGHT-TIED BLOCK", "权重共享模块")));
     svg.appendChild(el("text", { x: 267, y: 59, "text-anchor": "middle", fill: "#14181f", "font-family": "var(--mono)", "font-size": 13, "font-weight": 600 }, "h⁽ᵗ⁾ = Fθ(h⁽ᵗ⁻¹⁾, e)"));
-    svg.appendChild(el("text", { x: 267, y: 78, "text-anchor": "middle", fill: "#5a6b82", "font-family": "var(--mono)", "font-size": 9.2 }, tr(`t = ${tIdx} · v = ${hm.v.toFixed(2)} pos/loop`, `第 t = ${tIdx} 步 · v = ${hm.v.toFixed(2)} 位/步`)));
+    svg.appendChild(el("text", { x: 267, y: 78, "text-anchor": "middle", fill: "#5a6b82", "font-family": "var(--mono)", "font-size": 9.2 }, tr(`Step ${tIdx} · ${hm.v.toFixed(2)} pos/loop`, `第 ${tIdx} 步 · ${hm.v.toFixed(2)} 位/步`)));
 
     // Recurrent feedback loop arc over F_theta
     svg.appendChild(
@@ -168,7 +168,7 @@
     // Section divider label
     svg.appendChild(
       el("text", { x: 18, y: 116, fill: "#646c77", "font-family": "var(--mono)", "font-size": 10, "font-weight": 600 },
-        tr(`DECODED PER-POSITION ACCURACY AT LOOP t = ${tIdx}  (${hm.label})`, `第 t = ${tIdx} 步各位置解码准确率（${hm.label}）`))
+        tr(`PER-POSITION ACCURACY AT STEP ${tIdx}  (${hm.label})`, `第 ${tIdx} 步各位置准确率（${hm.label}）`))
     );
 
     // Live 32-position strip at loop t
@@ -346,7 +346,7 @@
         el("text", { x: ox, y: oy - 16, fill: "#14181f", "font-family": "var(--mono)", "font-size": 12.5, "font-weight": 650 }, hm.label)
       );
       svg.appendChild(
-        el("text", { x: ox + panelW, y: oy - 16, "text-anchor": "end", fill: "#c83e2b", "font-family": "var(--mono)", "font-size": 11.5, "font-weight": 600 }, `v = ${hm.v.toFixed(2)}`)
+        el("text", { x: ox + panelW, y: oy - 16, "text-anchor": "end", fill: "#c83e2b", "font-family": "var(--mono)", "font-size": 11, "font-weight": 600 }, tr(`${hm.v.toFixed(2)} pos/loop`, `${hm.v.toFixed(2)} 位/步`))
       );
 
       // Cells
@@ -409,7 +409,7 @@
 
       svg.appendChild(
         el("text", { x: ox + panelW / 2, y: oy + panelH + 34, "text-anchor": "middle", fill: "#646c77", "font-family": "var(--sans)", "font-size": 11 },
-          tr(`position i  (${hm.subEn})`, `序列位置 i（${hm.subZh}）`))
+          tr(`position (${hm.subEn.replace(/\s*\([^)]*\)/g, "")})`, `序列位置（${hm.subZh.replace(/\s*\([^)]*\)/g, "")}）`))
       );
     });
 
@@ -538,8 +538,8 @@
         dot.setAttribute("fill", "#c83e2b");
         if (inspector) {
           inspector.textContent = tr(
-            `Schedule ${pt.schedule} · demand d = ${pt.d.toFixed(2)} · measured speed v = ${pt.v.toFixed(2)} pos/loop`,
-            `训练预算 ${pt.schedule} · 需求 d = ${pt.d.toFixed(2)} · 实测前沿速度 v = ${pt.v.toFixed(2)} 位/步`
+            `${pt.schedule} · ${pt.d.toFixed(2)} pos/loop demanded → ${pt.v.toFixed(2)} pos/loop measured`,
+            `${pt.schedule} · 每步需求 ${pt.d.toFixed(2)} 位 → 实测推进 ${pt.v.toFixed(2)} 位/步`
           );
         }
       });
@@ -553,11 +553,11 @@
     // Legend box inside plot (top-left)
     const legX = padL + 12;
     const legY = padT + 12;
-    svg.appendChild(el("rect", { x: legX, y: legY, width: 266, height: 58, rx: 8, fill: "rgba(255,255,255,0.94)", stroke: "#dfd9cc", "stroke-width": 1 }));
+    svg.appendChild(el("rect", { x: legX, y: legY, width: 248, height: 58, rx: 8, fill: "rgba(255,255,255,0.94)", stroke: "#dfd9cc", "stroke-width": 1 }));
     svg.appendChild(el("line", { x1: legX + 12, y1: legY + 20, x2: legX + 34, y2: legY + 20, stroke: "#1d3557", "stroke-width": 2.4 }));
-    svg.appendChild(el("text", { x: legX + 42, y: legY + 24, fill: "#14181f", "font-family": "var(--mono)", "font-size": 10.5, "font-weight": 600 }, `v ∝ d^0.98 ± 0.04 (R² = 0.99)`));
+    svg.appendChild(el("text", { x: legX + 42, y: legY + 24, fill: "#14181f", "font-family": "var(--sans)", "font-size": 11, "font-weight": 600 }, tr("Power-law fit (slope 0.98)", "幂律拟合（斜率 0.98）")));
     svg.appendChild(el("line", { x1: legX + 12, y1: legY + 42, x2: legX + 34, y2: legY + 42, stroke: "#c83e2b", "stroke-width": 1.6, "stroke-dasharray": "5 3" }));
-    svg.appendChild(el("text", { x: legX + 42, y: legY + 46, fill: "#646c77", "font-family": "var(--mono)", "font-size": 10.5 }, tr("v = d (exact budget parity)", "v = d（与预算需求一致）")));
+    svg.appendChild(el("text", { x: legX + 42, y: legY + 46, fill: "#646c77", "font-family": "var(--sans)", "font-size": 11 }, tr("One-to-one budget parity", "1:1 预算一致参考线")));
 
     // Axes titles
     svg.appendChild(
@@ -669,8 +669,8 @@
 
     if (leftTitle) leftTitle.textContent = cL.label;
     if (rightTitle) rightTitle.textContent = cR.label;
-    if (leftSpeed) leftSpeed.textContent = `v = ${cL.v.toFixed(2)} · max ${cL.max}`;
-    if (rightSpeed) rightSpeed.textContent = `v = ${cR.v.toFixed(2)} · max ${cR.max}`;
+    if (leftSpeed) leftSpeed.textContent = tr(`${cL.v.toFixed(2)} pos/loop`, `${cL.v.toFixed(2)} 位/步`);
+    if (rightSpeed) rightSpeed.textContent = tr(`${cR.v.toFixed(2)} pos/loop`, `${cR.v.toFixed(2)} 位/步`);
 
     renderConePanel(leftSvg, cL, inspector);
     renderConePanel(rightSvg, cR, inspector);
@@ -818,8 +818,8 @@
       const barW = Math.min(28, (groupW - 28) / 3);
       const series = [
         { key: "fixed", labelEn: "Stored schedule", labelZh: "默认训练预算", color: "#9aa3ae" },
-        { key: "rule", labelEn: "Frontier rule T* = ⌈n/v̂⌉ + 2", labelZh: "前沿规则 T* = ⌈n/v̂⌉ + 2", color: "#1d3557" },
-        { key: "oracle", labelEn: "Finite-sweep oracle", labelZh: "有限搜索上界", color: "#236f63" },
+        { key: "rule", labelEn: "Frontier stopping rule", labelZh: "前沿停机规则", color: "#1d3557" },
+        { key: "oracle", labelEn: "Oracle sweep", labelZh: "最优搜索上界", color: "#236f63" },
       ];
 
       rows.forEach((item, gIdx) => {
@@ -880,7 +880,7 @@
             fill: "#78808b",
             "font-family": "var(--mono)",
             "font-size": 9.5,
-          }, `v̂ = ${item.v_hat.toFixed(2)}`)
+          }, tr(`${item.v_hat.toFixed(2)} pos/loop`, `${item.v_hat.toFixed(2)} 位/步`))
         );
       });
 
