@@ -339,13 +339,9 @@ html[data-lang="zh"] .hero-title {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 10px;
+  gap: 6px 18px;
   align-items: center;
   margin-bottom: 22px;
-}
-
-.affiliations .sep {
-  color: var(--rule-strong);
 }
 
 .action-pills {
@@ -584,19 +580,52 @@ html[data-lang="zh"] .hero-title {
   color: var(--muted);
 }
 
-/* Presentation video section */
-.film-section {
-  padding: clamp(44px, 6vw, 72px) 0;
-  border-top: 1px solid var(--rule);
+/* Presentation video section (top hero placement) */
+.hero-film {
+  scroll-margin-top: 24px;
+  max-width: 900px;
+  margin: 0 auto clamp(28px, 4vw, 40px);
 }
 
 .film-frame-card {
   background: var(--sheet);
   border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
-  padding: 14px;
+  padding: 12px 14px 14px;
   box-shadow: var(--shadow-card);
-  max-width: 960px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.film-topbar {
+  padding: 2px 4px 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.film-label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  margin: 0;
+}
+
+.film-yt-link {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.film-yt-link:hover {
+  color: var(--indigo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .film-aspect {

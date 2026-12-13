@@ -109,7 +109,7 @@
     }
     const readout = document.getElementById("hero-loop-readout");
     if (readout) {
-      readout.textContent = tr(`Step ${tIdx} · ${front}/32`, `第 ${tIdx} 步 · ${front}/32`);
+      readout.textContent = tr(`Step ${tIdx} (${front}/32)`, `第 ${tIdx} 步（${front}/32）`);
     }
 
     const W = 540;
@@ -140,7 +140,7 @@
     );
     svg.appendChild(el("text", { x: 267, y: 37, "text-anchor": "middle", fill: "#1d3557", "font-family": "var(--mono)", "font-size": 9.5, "font-weight": 600 }, tr("WEIGHT-TIED BLOCK", "权重共享模块")));
     svg.appendChild(el("text", { x: 267, y: 59, "text-anchor": "middle", fill: "#14181f", "font-family": "var(--mono)", "font-size": 13, "font-weight": 600 }, "h⁽ᵗ⁾ = Fθ(h⁽ᵗ⁻¹⁾, e)"));
-    svg.appendChild(el("text", { x: 267, y: 78, "text-anchor": "middle", fill: "#5a6b82", "font-family": "var(--mono)", "font-size": 9.2 }, tr(`Step ${tIdx} · ${hm.v.toFixed(2)} pos/loop`, `第 ${tIdx} 步 · ${hm.v.toFixed(2)} 位/步`)));
+    svg.appendChild(el("text", { x: 267, y: 78, "text-anchor": "middle", fill: "#5a6b82", "font-family": "var(--mono)", "font-size": 9.2 }, tr(`Step ${tIdx}, ${hm.v.toFixed(2)} pos/loop`, `第 ${tIdx} 步，${hm.v.toFixed(2)} 位/步`)));
 
     // Recurrent feedback loop arc over F_theta
     svg.appendChild(
@@ -365,8 +365,8 @@
             if (!inspector) return;
             const inside = c < hm.front[r];
             inspector.textContent = tr(
-              `${hm.label} · loop t=${r}, pos i=${c + 1} · batch acc ${(acc * 100).toFixed(0)}% · frontier=${hm.front[r]} (${inside ? "solved prefix" : "ahead of frontier"})`,
-              `${hm.label} · 第 t=${r} 步，位置 i=${c + 1} · 准确率 ${(acc * 100).toFixed(0)}% · 前沿=${hm.front[r]}（${inside ? "已解前缀内" : "前沿之外"}）`
+              `${hm.label}, loop t=${r}, pos i=${c + 1}: batch acc ${(acc * 100).toFixed(0)}%, frontier ${hm.front[r]} (${inside ? "solved prefix" : "ahead of frontier"})`,
+              `${hm.label}，第 t=${r} 步，位置 i=${c + 1}：准确率 ${(acc * 100).toFixed(0)}%，前沿 ${hm.front[r]}（${inside ? "已解前缀内" : "前沿之外"}）`
             );
           });
           svg.appendChild(rect);
@@ -538,8 +538,8 @@
         dot.setAttribute("fill", "#c83e2b");
         if (inspector) {
           inspector.textContent = tr(
-            `${pt.schedule} · ${pt.d.toFixed(2)} pos/loop demanded → ${pt.v.toFixed(2)} pos/loop measured`,
-            `${pt.schedule} · 每步需求 ${pt.d.toFixed(2)} 位 → 实测推进 ${pt.v.toFixed(2)} 位/步`
+            `${pt.schedule}: ${pt.d.toFixed(2)} pos/loop demanded → ${pt.v.toFixed(2)} pos/loop measured`,
+            `${pt.schedule}：每步需求 ${pt.d.toFixed(2)} 位 → 实测推进 ${pt.v.toFixed(2)} 位/步`
           );
         }
       });
@@ -608,8 +608,8 @@
         cell.addEventListener("mouseenter", () => {
           if (!inspector) return;
           inspector.textContent = tr(
-            `${cone.label} · patched (t=${cone.t_grid[r]}, i=${cone.i_grid[c]}) → total downstream damage = ${val.toFixed(2)} positions`,
-            `${cone.label} · 干预状态 (t=${cone.t_grid[r]}, i=${cone.i_grid[c]}) → 下游累积损伤 = ${val.toFixed(2)} 个位置`
+            `${cone.label}, patched (t=${cone.t_grid[r]}, i=${cone.i_grid[c]}) → total downstream damage ${val.toFixed(2)} positions`,
+            `${cone.label}，干预状态 (t=${cone.t_grid[r]}, i=${cone.i_grid[c]}) → 下游累积损伤 ${val.toFixed(2)} 个位置`
           );
         });
         svg.appendChild(cell);
@@ -770,8 +770,8 @@
             if (!inspector) return;
             const nNum = haltState.seqLen.slice(1);
             inspector.textContent = tr(
-              `${model.label} (n=${nNum}) · T=${t} loops → ${(val * 100).toFixed(1)}% accuracy${isPeak ? " (peak before overthinking)" : ""}`,
-              `${model.label} (n=${nNum}) · 测试循环 T=${t} → 准确率 ${(val * 100).toFixed(1)}%${isPeak ? "（过思考前峰值）" : ""}`
+              `${model.label} (n=${nNum}), T=${t} loops → ${(val * 100).toFixed(1)}% accuracy${isPeak ? " (peak before overthinking)" : ""}`,
+              `${model.label} (n=${nNum})，测试循环 T=${t} → 准确率 ${(val * 100).toFixed(1)}%${isPeak ? "（过思考前峰值）" : ""}`
             );
           });
           svg.appendChild(dot);
@@ -841,8 +841,8 @@
           rect.addEventListener("mouseenter", () => {
             if (!inspector) return;
             inspector.textContent = tr(
-              `${item.model} (n=${item.n}, v̂=${item.v_hat}) · ${s.labelEn}: ${(d.ptok * 100).toFixed(1)}% at T=${d.T} loops`,
-              `${item.model} (n=${item.n}, v̂=${item.v_hat}) · ${s.labelZh}：准确率 ${(d.ptok * 100).toFixed(1)}%（T=${d.T} 步）`
+              `${item.model} (n=${item.n}, v̂=${item.v_hat}), ${s.labelEn}: ${(d.ptok * 100).toFixed(1)}% at T=${d.T} loops`,
+              `${item.model} (n=${item.n}, v̂=${item.v_hat})，${s.labelZh}：准确率 ${(d.ptok * 100).toFixed(1)}%（T=${d.T} 步）`
             );
           });
           svg.appendChild(rect);

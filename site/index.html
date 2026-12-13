@@ -22,10 +22,10 @@
   <meta name="citation_author" content="Yun Peng">
   <meta name="citation_author" content="Tao Xie">
   <link rel="preload" href="./assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?20261213b">
-  <script src="./data.js?20261213b" data-cfasync="false" defer></script>
-  <script src="./app.js?20261213b" data-cfasync="false" defer></script>
-  <script src="./presentation.js?20261213b" data-cfasync="false" defer></script>
+  <link rel="stylesheet" href="./styles.css?20261213c">
+  <script src="./data.js?20261213c" data-cfasync="false" defer></script>
+  <script src="./app.js?20261213c" data-cfasync="false" defer></script>
+  <script src="./presentation.js?20261213c" data-cfasync="false" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">
@@ -42,12 +42,12 @@
 </div>
 
 <main id="main">
-  <!-- PAPER HEADER (Unified Centered Academic Format · Archival Prussian/Vermilion Theme) -->
+  <!-- PAPER HEADER (Unified Centered Academic Format, Archival Prussian/Vermilion Theme) -->
   <section class="hero wrap" aria-labelledby="hero-title">
     <header class="paper-header">
       <p class="eyebrow">
-        <span class="en" lang="en">Weight-Tied Looped Transformers · arXiv:2607.20594</span>
-        <span class="zh" lang="zh-CN">权重共享循环 Transformer · arXiv:2607.20594</span>
+        <span class="en" lang="en">Weight-Tied Looped Transformers (arXiv:2607.20594)</span>
+        <span class="zh" lang="zh-CN">权重共享循环 Transformer（arXiv:2607.20594）</span>
       </p>
 
       <h1 id="hero-title" class="hero-title">
@@ -69,9 +69,7 @@
 
       <p class="affiliations">
         <span><sup>1</sup><span class="en" lang="en">Fudan University</span><span class="zh" lang="zh-CN">复旦大学</span></span>
-        <span class="sep">·</span>
         <span><sup>2</sup><span class="en" lang="en">Peking University</span><span class="zh" lang="zh-CN">北京大学</span></span>
-        <span class="sep">·</span>
         <time datetime="2026-07-22">
           <span class="en" lang="en">July 22, 2026</span>
           <span class="zh" lang="zh-CN">2026年7月22日</span>
@@ -99,12 +97,37 @@
       </p>
     </header>
 
+    <!-- PRESENTATION VIDEO (Top-placed TongLab YouTube embed, language-synced captions via presentation.js) -->
+    <div id="film" class="hero-film" aria-labelledby="film-heading">
+      <div class="film-frame-card">
+        <div class="card-topbar film-topbar">
+          <h2 id="film-heading" class="film-label">
+            <span class="en" lang="en">Presentation</span>
+            <span class="zh" lang="zh-CN">演示</span>
+          </h2>
+          <a class="film-yt-link" href="https://www.youtube.com/watch?v=ZtJ-TIymh7w" target="_blank" rel="noopener">
+            <span class="en" lang="en">Watch on YouTube &rarr;</span>
+            <span class="zh" lang="zh-CN">在 YouTube 观看 &rarr;</span>
+          </a>
+        </div>
+        <div class="film-aspect">
+          <iframe
+            class="presentation-embed"
+            title="When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers"
+            src="https://www.youtube-nocookie.com/embed/ZtJ-TIymh7w?playsinline=1&amp;cc_load_policy=1&amp;cc_lang_pref=en&amp;rel=0&amp;hl=en&amp;enablejsapi=1&amp;origin=https%3A%2F%2Frecurrent-circuits.stonezhang.com"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
     <!-- INTERACTIVE HERO VECTOR DIAGRAM (driven by real frontier.json matrices) -->
     <div class="hero-diagram-card hero-stage-wide">
         <div class="card-topbar">
           <span>
-            <span class="en" lang="en">Computation Frontier · S₄ &amp; A₅</span>
-            <span class="zh" lang="zh-CN">实测计算前沿 · S₄ 与 A₅</span>
+            <span class="en" lang="en">Computation Frontier (S₄ &amp; A₅)</span>
+            <span class="zh" lang="zh-CN">实测计算前沿（S₄ 与 A₅）</span>
           </span>
           <span class="live-badge">
             <span class="live-dot" aria-hidden="true"></span>
@@ -130,7 +153,7 @@
               <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1.2v7.6L8.8 5z" fill="currentColor"/></svg>
             </button>
             <input id="hero-loop-slider" class="loop-slider" type="range" min="0" max="21" value="8" aria-label="Loop step">
-            <span id="hero-loop-readout" class="loop-readout">Step 8 · 18/32</span>
+            <span id="hero-loop-readout" class="loop-readout">Step 8 (18/32)</span>
           </div>
         </div>
     </div>
@@ -178,38 +201,12 @@
     </div>
   </section>
 
-  <!-- PRESENTATION VIDEO (TongLab YouTube embed, language-synced captions via presentation.js) -->
-  <section id="film" class="film-section wrap" aria-labelledby="film-heading">
-    <div class="section-header">
-      <p class="eyebrow">
-        <span class="en" lang="en">Research Overview</span>
-        <span class="zh" lang="zh-CN">研究讲解</span>
-      </p>
-      <h2 id="film-heading" class="section-title">
-        <span class="en" lang="en">Presentation</span>
-        <span class="zh" lang="zh-CN">演示</span>
-      </h2>
-    </div>
-    <div class="film-frame-card">
-      <div class="film-aspect">
-        <iframe
-          class="presentation-embed"
-          title="When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers"
-          loading="lazy"
-          src="https://www.youtube-nocookie.com/embed/ZtJ-TIymh7w?playsinline=1&amp;cc_load_policy=1&amp;cc_lang_pref=en&amp;rel=0&amp;hl=en&amp;enablejsapi=1&amp;origin=https%3A%2F%2Frecurrent-circuits.stonezhang.com"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-          allowfullscreen></iframe>
-      </div>
-    </div>
-  </section>
-
   <!-- SECTION 1: PRE-CONVERGENCE FRONTIER -->
   <section id="frontier" class="section wrap" aria-labelledby="frontier-heading">
     <div class="section-header">
       <p class="eyebrow">
-        <span class="en" lang="en">01 · Pre-Convergence Measurement</span>
-        <span class="zh" lang="zh-CN">01 · 收敛前过程观测</span>
+        <span class="en" lang="en">01 / Pre-Convergence Measurement</span>
+        <span class="zh" lang="zh-CN">01 / 收敛前过程观测</span>
       </p>
       <h2 id="frontier-heading" class="section-title">
         <span class="en" lang="en">Watching the computation frontier move before the answer settles</span>
@@ -316,11 +313,11 @@
             <span class="en" lang="en">Compare 4 Regimes</span>
             <span class="zh" lang="zh-CN">四预算对比</span>
           </button>
-          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_tmul2" aria-selected="false">S₄ · 2n</button>
-          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_prop" aria-selected="false">S₄ · n</button>
-          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_tmul05" aria-selected="false">S₄ · n/2</button>
-          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_log" aria-selected="false">S₄ · log-T</button>
-          <button type="button" class="seg-btn" role="tab" data-frontier-mode="a5_prop" aria-selected="false">A₅ · n</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_tmul2" aria-selected="false">S₄ (2n)</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_prop" aria-selected="false">S₄ (n)</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_tmul05" aria-selected="false">S₄ (n/2)</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="s4_log" aria-selected="false">S₄ (log-T)</button>
+          <button type="button" class="seg-btn" role="tab" data-frontier-mode="a5_prop" aria-selected="false">A₅ (n)</button>
         </div>
       </div>
 
@@ -347,8 +344,8 @@
   <section id="budget-law" class="section wrap" aria-labelledby="budget-heading">
     <div class="section-header">
       <p class="eyebrow">
-        <span class="en" lang="en">02 · Convergence Selection</span>
-        <span class="zh" lang="zh-CN">02 · 收敛选择与预算标度律</span>
+        <span class="en" lang="en">02 / Convergence Selection</span>
+        <span class="zh" lang="zh-CN">02 / 收敛选择与预算标度律</span>
       </p>
       <h2 id="budget-heading" class="section-title">
         <span class="en" lang="en">A training budget becomes pressure on each recurrent update</span>
@@ -391,8 +388,8 @@
         <div class="viz-toolbar">
           <div class="viz-title-group">
             <span class="viz-title">
-              <span class="en" lang="en">Table 1 · Frontier Rates Across Groups &amp; Training Budgets</span>
-              <span class="zh" lang="zh-CN">表 1 · 不同群任务与训练预算下的计算前沿速度</span>
+              <span class="en" lang="en">Table 1: Frontier Rates Across Groups &amp; Training Budgets</span>
+              <span class="zh" lang="zh-CN">表 1：不同群任务与训练预算下的计算前沿速度</span>
             </span>
             <span class="viz-subtitle">
               <span class="en" lang="en">Median frontier speed across lengths 16, 32, 64; rightmost column shows solved prefix fraction at length 64</span>
@@ -412,61 +409,61 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="pill">S₄ · S</span></td>
+                <td><span class="pill">S₄ (S)</span></td>
                 <td class="mono">T = 2n</td>
                 <td class="mono highlight-val">0.51</td>
                 <td class="mono">0.54</td>
               </tr>
               <tr>
-                <td><span class="pill">S₄ · S</span></td>
+                <td><span class="pill">S₄ (S)</span></td>
                 <td class="mono">T = n</td>
                 <td class="mono highlight-val">1.00</td>
                 <td class="mono">0.71</td>
               </tr>
               <tr>
-                <td><span class="pill">S₄ · S</span></td>
+                <td><span class="pill">S₄ (S)</span></td>
                 <td class="mono">T = n/2</td>
                 <td class="mono highlight-val">2.00</td>
                 <td class="mono">0.10</td>
               </tr>
               <tr>
-                <td><span class="pill">S₄ · S</span></td>
+                <td><span class="pill">S₄ (S)</span></td>
                 <td class="mono">T = n/4</td>
                 <td class="mono highlight-val">3.80</td>
                 <td class="mono">0.00</td>
               </tr>
               <tr>
-                <td><span class="pill">S₄ · S</span></td>
+                <td><span class="pill">S₄ (S)</span></td>
                 <td class="mono">log-T</td>
                 <td class="mono highlight-val">2.00</td>
                 <td class="mono">0.30</td>
               </tr>
               <tr>
-                <td><span class="pill">S₄ · M</span></td>
+                <td><span class="pill">S₄ (M)</span></td>
                 <td class="mono">log-T</td>
                 <td class="mono highlight-val">1.88</td>
                 <td class="mono">0.36</td>
               </tr>
               <tr>
-                <td><span class="pill">S₄ · L</span></td>
+                <td><span class="pill">S₄ (L)</span></td>
                 <td class="mono">log-T</td>
                 <td class="mono highlight-val">2.66</td>
                 <td class="mono">0.07</td>
               </tr>
               <tr>
-                <td><span class="pill a5">A₅ · S</span></td>
+                <td><span class="pill a5">A₅ (S)</span></td>
                 <td class="mono">T = n</td>
                 <td class="mono highlight-val">1.00</td>
                 <td class="mono">—</td>
               </tr>
               <tr>
-                <td><span class="pill s5">S₅ · M</span></td>
+                <td><span class="pill s5">S₅ (M)</span></td>
                 <td class="mono">op-first, T = n</td>
                 <td class="mono highlight-val">1.00</td>
                 <td class="mono">0.28</td>
               </tr>
               <tr>
-                <td><span class="pill z60">ℤ₆₀ · S</span></td>
+                <td><span class="pill z60">ℤ₆₀ (S)</span></td>
                 <td class="mono">log-T</td>
                 <td class="mono highlight-val">2.08</td>
                 <td class="mono">—</td>
@@ -488,8 +485,8 @@
   <section id="interventions" class="section wrap" aria-labelledby="interventions-heading">
     <div class="section-header">
       <p class="eyebrow">
-        <span class="en" lang="en">03 · Causal State-Replacement</span>
-        <span class="zh" lang="zh-CN">03 · 隐状态替换因果干预</span>
+        <span class="en" lang="en">03 / Causal State-Replacement</span>
+        <span class="zh" lang="zh-CN">03 / 隐状态替换因果干预</span>
       </p>
       <h2 id="interventions-heading" class="section-title">
         <span class="en" lang="en">Intervening on intermediate states traces a moving causal cone</span>
@@ -530,14 +527,14 @@
         <div class="cone-compare-grid">
           <div class="cone-panel">
             <div class="cone-panel-head">
-              <span id="cone-title-left" class="cone-panel-title">S₄ · T = n/2</span>
+              <span id="cone-title-left" class="cone-panel-title">S₄ (T = n/2)</span>
               <span id="cone-speed-left" class="cone-panel-speed">v = 2.13</span>
             </div>
             <svg id="cone-svg-left" class="viz-svg" role="img" aria-label="Causal cone damage heatmap left panel"></svg>
           </div>
           <div class="cone-panel">
             <div class="cone-panel-head">
-              <span id="cone-title-right" class="cone-panel-title">A₅ · T = n</span>
+              <span id="cone-title-right" class="cone-panel-title">A₅ (T = n)</span>
               <span id="cone-speed-right" class="cone-panel-speed">v = 1.03</span>
             </div>
             <svg id="cone-svg-right" class="viz-svg" role="img" aria-label="Causal cone damage heatmap right panel"></svg>
@@ -563,8 +560,8 @@
   <section id="mechanisms" class="section wrap" aria-labelledby="mech-heading">
     <div class="section-header">
       <p class="eyebrow">
-        <span class="en" lang="en">04 · Mechanisms &amp; Controls</span>
-        <span class="zh" lang="zh-CN">04 · 机制分解与控制实验</span>
+        <span class="en" lang="en">04 / Mechanisms &amp; Controls</span>
+        <span class="zh" lang="zh-CN">04 / 机制分解与控制实验</span>
       </p>
       <h2 id="mech-heading" class="section-title">
         <span class="en" lang="en">Separating local operations, weight sharing, and post-training transfer</span>
@@ -590,13 +587,13 @@
         <div class="mech-svg-box">
           <svg class="viz-svg" viewBox="0 0 300 94" role="img" aria-label="Operator-first curriculum diagram">
             <rect x="4" y="12" width="122" height="70" rx="8" fill="#ebf0f6" stroke="#1d3557" stroke-width="1.2"/>
-            <text x="65" y="34" text-anchor="middle" fill="#1d3557" font-family="var(--mono)" font-size="9.5" font-weight="650">STAGE 1 · PAIR</text>
+            <text x="65" y="34" text-anchor="middle" fill="#1d3557" font-family="var(--mono)" font-size="9.5" font-weight="650">STAGE 1: PAIR</text>
             <text x="65" y="55" text-anchor="middle" fill="#14181f" font-family="var(--mono)" font-size="12">g₁ ∘ g₂</text>
             <text x="65" y="72" text-anchor="middle" fill="#646c77" font-family="var(--mono)" font-size="9">S₅ local table</text>
             <line x1="126" y1="47" x2="156" y2="47" stroke="#c83e2b" stroke-width="1.8"/>
             <polygon points="156,43 164,47 156,51" fill="#c83e2b"/>
             <rect x="166" y="12" width="130" height="70" rx="8" fill="#eaf5f3" stroke="#236f63" stroke-width="1.2"/>
-            <text x="231" y="34" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9.5" font-weight="650">STAGE 2 · CHAIN</text>
+            <text x="231" y="34" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9.5" font-weight="650">STAGE 2: CHAIN</text>
             <text x="231" y="55" text-anchor="middle" fill="#14181f" font-family="var(--mono)" font-size="11.5">g₁ ∘ … ∘ gₙ</text>
             <text x="231" y="72" text-anchor="middle" fill="#236f63" font-family="var(--mono)" font-size="9">v = 1.00</text>
           </svg>
@@ -678,8 +675,8 @@
   <section id="halting" class="section wrap" aria-labelledby="halting-heading">
     <div class="section-header">
       <p class="eyebrow">
-        <span class="en" lang="en">05 · Test-Time Compute Allocation</span>
-        <span class="zh" lang="zh-CN">05 · 测试时计算分配与过思考</span>
+        <span class="en" lang="en">05 / Test-Time Compute Allocation</span>
+        <span class="zh" lang="zh-CN">05 / 测试时计算分配与过思考</span>
       </p>
       <h2 id="halting-heading" class="section-title">
         <span class="en" lang="en">Another loop can help, and another loop can hurt</span>
@@ -752,7 +749,7 @@
 
     <div class="bibtex-card">
       <div class="bibtex-bar">
-        <span>BibTeX · arXiv:2607.20594</span>
+        <span>BibTeX (arXiv:2607.20594)</span>
         <button type="button" id="copy-bibtex-btn" class="copy-btn">
           <span class="en" lang="en">Copy BibTeX</span>
           <span class="zh" lang="zh-CN">复制 BibTeX</span>
@@ -774,8 +771,8 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <span>
-      <span class="en" lang="en">When Does Recurrence Become an Algorithm? · Tong Zhang et al., 2026</span>
-      <span class="zh" lang="zh-CN">循环何时成为算法？· 张桐等，2026</span>
+      <span class="en" lang="en">When Does Recurrence Become an Algorithm? — Tong Zhang et al., 2026</span>
+      <span class="zh" lang="zh-CN">循环何时成为算法？张桐等，2026</span>
     </span>
     <div class="footer-links">
       <a href="https://stonezhang.com/">
